@@ -1,0 +1,352 @@
+{
+  "scenarios": [
+    {
+      "n": 1,
+      "title": "Порожній список (замовлень ще немає)",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "порожній результат"
+      ],
+      "state": "порожній результат",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 200"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "367e08597fe1",
+      "data": []
+    },
+    {
+      "n": 2,
+      "title": "Створення замовлення",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 201,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 201"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "713a8dccdef9",
+      "data": {
+        "id": "ord_001",
+        "status": "draft",
+        "quantity": 500
+      }
+    },
+    {
+      "n": 3,
+      "title": "Другий запис + підтвердження першого",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 201,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 201"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "15aa65a2e14b",
+      "data": {
+        "id": "ord_002",
+        "status": "draft",
+        "quantity": 100
+      }
+    },
+    {
+      "n": 4,
+      "title": "Список зі статусами",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 200"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "a3105948c6f7",
+      "data": [
+        {
+          "id": "ord_001",
+          "jobName": "Буклет до конференції",
+          "status": "confirmed",
+          "quantity": 500,
+          "createdAt": "2026-12-16T10:16:31.170295Z"
+        },
+        {
+          "id": "ord_002",
+          "jobName": "Каталог",
+          "status": "draft",
+          "quantity": 100,
+          "createdAt": "2026-12-16T10:16:31.598564Z"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Фільтр status=confirmed",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 200"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "72bf7e1e4839",
+      "data": [
+        {
+          "id": "ord_001",
+          "jobName": "Буклет до конференції",
+          "status": "confirmed",
+          "quantity": 500,
+          "createdAt": "2026-12-16T10:16:31.170295Z"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Невірний ключ → 401, без повторів",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "помилка: Невірні облікові дані"
+      ],
+      "state": "помилка",
+      "status": 401,
+      "code": null,
+      "message": "Невірні облікові дані",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 401"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "d015560c1628",
+      "data": null
+    },
+    {
+      "n": 7,
+      "title": "Недопустимі дані → 422, без повторів",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "помилка: Невалідні дані запиту"
+      ],
+      "state": "помилка",
+      "status": 422,
+      "code": null,
+      "message": "Невалідні дані запиту",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 422"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "7c3d65d32a3a",
+      "data": null
+    },
+    {
+      "n": 8,
+      "title": "Сервіс недоступний (порт закритий)",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "помилка: час очікування вичерпано після 3 спроб(и)"
+      ],
+      "state": "помилка",
+      "status": null,
+      "code": null,
+      "message": "час очікування вичерпано після 3 спроб(и)",
+      "attempts": 3,
+      "trace": [
+        "спроба 1: тайм-аут (ConnectTimeout), повтор через 0.31 с",
+        "спроба 2: тайм-аут (ConnectTimeout), повтор через 0.70 с",
+        "спроба 3: тайм-аут (ConnectTimeout)"
+      ],
+      "seconds": 4.2,
+      "contract_issues": [],
+      "request_id": null,
+      "data": null
+    },
+    {
+      "n": 9,
+      "title": "Тимчасовий збій: 503, 503, потім успіх",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 200,
+      "code": null,
+      "message": "",
+      "attempts": 3,
+      "trace": [
+        "спроба 1: HTTP 503, повтор через 0.28 с",
+        "спроба 2: HTTP 503, повтор через 0.69 с",
+        "спроба 3: HTTP 200"
+      ],
+      "seconds": 1.3,
+      "contract_issues": [],
+      "request_id": null,
+      "data": [
+        {
+          "id": "ord_001",
+          "jobName": "Буклет до конференції",
+          "status": "confirmed",
+          "quantity": 500,
+          "createdAt": "2026-12-16T10:16:31.170295Z"
+        },
+        {
+          "id": "ord_002",
+          "jobName": "Каталог",
+          "status": "draft",
+          "quantity": 100,
+          "createdAt": "2026-12-16T10:16:31.598564Z"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "title": "Повільний сервіс: читання не вкладається в тайм-аут",
+      "ui_states": [
+        "очікування: завантаження списку…",
+        "помилка: час очікування вичерпано після 3 спроб(и)"
+      ],
+      "state": "помилка",
+      "status": null,
+      "code": null,
+      "message": "час очікування вичерпано після 3 спроб(и)",
+      "attempts": 3,
+      "trace": [
+        "спроба 1: тайм-аут (ReadTimeout), повтор через 0.25 с",
+        "спроба 2: тайм-аут (ReadTimeout), повтор через 0.66 с",
+        "спроба 3: тайм-аут (ReadTimeout)"
+      ],
+      "seconds": 5.6,
+      "contract_issues": [],
+      "request_id": null,
+      "data": null
+    },
+    {
+      "n": 11,
+      "title": "Створення: сервер виконав, відповідь не дійшла (тайм-аут)",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "результат невідомий: час очікування вичерпано після 1 спроб(и); замовлення могло бути створене — перевірте за ключем demo-key…"
+      ],
+      "state": "результат невідомий",
+      "status": null,
+      "code": null,
+      "message": "час очікування вичерпано після 1 спроб(и); замовлення могло бути створене — перевірте за ключем demo-key…",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: тайм-аут (ReadTimeout)"
+      ],
+      "seconds": 1.7,
+      "contract_issues": [],
+      "request_id": null,
+      "data": null
+    },
+    {
+      "n": 12,
+      "title": "З'ясування: той самий запит із тим самим ключем",
+      "ui_states": [
+        "дані: знайдено раніше створене замовлення"
+      ],
+      "state": "дані",
+      "status": 200,
+      "code": null,
+      "message": "знайдено раніше створене замовлення",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 200"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "ff79996ff98f",
+      "data": {
+        "id": "ord_003",
+        "status": "draft",
+        "quantity": 500
+      }
+    },
+    {
+      "n": 13,
+      "title": "АНТИПРИКЛАД: сліпий повтор з новим ключем після тайм-ауту",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "результат невідомий: час очікування вичерпано після 1 спроб(и); замовлення могло бути створене — перевірте за ключем 4393b95b…"
+      ],
+      "state": "результат невідомий",
+      "status": null,
+      "code": null,
+      "message": "час очікування вичерпано після 1 спроб(и); замовлення могло бути створене — перевірте за ключем 4393b95b…",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: тайм-аут (ReadTimeout)"
+      ],
+      "seconds": 1.7,
+      "contract_issues": [],
+      "request_id": null,
+      "data": null
+    },
+    {
+      "n": 14,
+      "title": "АНТИПРИКЛАД: повтор з НОВИМ ключем",
+      "ui_states": [
+        "очікування: створення замовлення…",
+        "дані"
+      ],
+      "state": "дані",
+      "status": 201,
+      "code": null,
+      "message": "",
+      "attempts": 1,
+      "trace": [
+        "спроба 1: HTTP 201"
+      ],
+      "seconds": 0.2,
+      "contract_issues": [],
+      "request_id": "e9697769e5ab",
+      "data": {
+        "id": "ord_005",
+        "status": "draft",
+        "quantity": 500
+      }
+    }
+  ],
+  "summary": {
+    "orders_before_timeout_case": 2,
+    "after_timeout_before_reconcile": 3,
+    "after_reconcile": 3,
+    "reconcile_http": 200,
+    "reconcile_message": "знайдено раніше створене замовлення",
+    "duplicates_with_new_key": 2,
+    "contract_issues_total": 0
+  }
+}

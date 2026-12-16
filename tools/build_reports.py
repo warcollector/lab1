@@ -182,7 +182,7 @@ def short_body(b) -> str:
     if b in ("", None):
         return "(без тіла)"
     if isinstance(b, list):
-        return f"масив [{len(b)}]: " + ", ".join(x.get("id", "") for x in b[:3])
+        return f"масив [{len(b)}]: " + ", ".join(str(x.get("toStatus") or x.get("id", "")) for x in b[:4])
     keys = ["id", "status", "quantity", "code", "title", "detail", "allowed", "nextCursor"]
     parts = []
     for k in keys:

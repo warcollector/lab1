@@ -1,0 +1,1628 @@
+{
+  "requests": [
+    {
+      "n": 1,
+      "title": "Підготовка: замовлення client",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_001",
+        "etag": "\"ord_001-v1\"",
+        "x-request-id": "84391dee2738"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:45.842822Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "Підготовка: замовлення client2",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Чуже замовлення",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_002",
+        "etag": "\"ord_002-v1\"",
+        "x-request-id": "dfbb5bc85401"
+      },
+      "responseBody": {
+        "id": "ord_002",
+        "jobName": "Чуже замовлення",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client2",
+        "createdAt": "2026-12-16T10:14:46.020656Z",
+        "updatedAt": "2026-12-16T10:14:46.020656Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "Створити замовлення [anon]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "a7c0d19a530a",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Потрібна автентифікація",
+        "status": 401,
+        "instance": "/orders",
+        "detail": "Додайте заголовок X-API-Key"
+      }
+    },
+    {
+      "n": 4,
+      "title": "Створити замовлення [badkey]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key",
+        "Content-Type": "application/json"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "7cf1a6de7654",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Невірні облікові дані",
+        "status": 401,
+        "instance": "/orders"
+      }
+    },
+    {
+      "n": 5,
+      "title": "Створити замовлення [client]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_003",
+        "etag": "\"ord_003-v1\"",
+        "x-request-id": "07bf53e8417f"
+      },
+      "responseBody": {
+        "id": "ord_003",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:46.543798Z",
+        "updatedAt": "2026-12-16T10:14:46.543798Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "Створити замовлення [operator]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "30e1a06785cf"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders",
+        "detail": "Роль operator не може order:create"
+      }
+    },
+    {
+      "n": 7,
+      "title": "Створити замовлення [manager]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_004",
+        "etag": "\"ord_004-v1\"",
+        "x-request-id": "e67b3f0192d3"
+      },
+      "responseBody": {
+        "id": "ord_004",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "manager",
+        "createdAt": "2026-12-16T10:14:46.894663Z",
+        "updatedAt": "2026-12-16T10:14:46.894663Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "Читати ord_001 [anon]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json"
+      },
+      "requestBody": null,
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "8f5058115093",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Потрібна автентифікація",
+        "status": 401,
+        "instance": "/orders/ord_001",
+        "detail": "Додайте заголовок X-API-Key"
+      }
+    },
+    {
+      "n": 9,
+      "title": "Читати ord_001 [badkey]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "92cc2efe2e9f",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Невірні облікові дані",
+        "status": 401,
+        "instance": "/orders/ord_001"
+      }
+    },
+    {
+      "n": 10,
+      "title": "Читати ord_001 [client]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v1\"",
+        "x-request-id": "4345b68551c0"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:45.842822Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "title": "Читати ord_001 [client2]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "d5b6bde22796"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_001",
+        "detail": "Замовлення ord_001 не існує"
+      }
+    },
+    {
+      "n": 12,
+      "title": "Читати ord_001 [operator]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v1\"",
+        "x-request-id": "7127f125ca75"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:45.842822Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "title": "Читати ord_001 [manager]",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v1\"",
+        "x-request-id": "5d3a14d78d6d"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:45.842822Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "title": "Історія ord_001 [client]",
+      "method": "GET",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "f794850501d5"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:14:45.842822Z",
+          "actor": "client",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "title": "Історія ord_001 [client2]",
+      "method": "GET",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "60539a17488c"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "Замовлення ord_001 не існує"
+      }
+    },
+    {
+      "n": 16,
+      "title": "Історія ord_001 [operator]",
+      "method": "GET",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "a70a76ca4521"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:14:45.842822Z",
+          "actor": "client",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "title": "Історія ord_001 [manager]",
+      "method": "GET",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "d2cb5cc03f17"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:14:45.842822Z",
+          "actor": "client",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "title": "Змінити ord_001 (draft) [anon]",
+      "method": "PATCH",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "requestBody": {
+        "quantity": 800
+      },
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "cf5526351805",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Потрібна автентифікація",
+        "status": 401,
+        "instance": "/orders/ord_001",
+        "detail": "Додайте заголовок X-API-Key"
+      }
+    },
+    {
+      "n": 19,
+      "title": "Змінити ord_001 (draft) [client2]",
+      "method": "PATCH",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "quantity": 800
+      },
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "c6dcb59748c0"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_001",
+        "detail": "Замовлення ord_001 не існує"
+      }
+    },
+    {
+      "n": 20,
+      "title": "Змінити ord_001 (draft) [operator]",
+      "method": "PATCH",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "quantity": 800
+      },
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "1667144bf6d1"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders/ord_001",
+        "detail": "Роль operator не може order:update"
+      }
+    },
+    {
+      "n": 21,
+      "title": "Змінити ord_001 (draft) [client]",
+      "method": "PATCH",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "quantity": 800
+      },
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v2\"",
+        "x-request-id": "86facaf9cbf1"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 800,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:49.346029Z",
+        "version": 2,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "title": "Змінити ord_001 (draft) [manager]",
+      "method": "PATCH",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "quantity": 800
+      },
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v3\"",
+        "x-request-id": "91aade13e871"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 800,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:49.521509Z",
+        "version": 3,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 23,
+      "title": "Підтвердити ord_001 [client]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "confirmed"
+      },
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "9c52601caa7d"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "Роль client не може перевести в confirmed",
+        "code": "FORBIDDEN_TRANSITION"
+      }
+    },
+    {
+      "n": 24,
+      "title": "Підтвердити ord_001 [operator]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "confirmed"
+      },
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "865111a38eb2"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "Роль operator не може перевести в confirmed",
+        "code": "FORBIDDEN_TRANSITION"
+      }
+    },
+    {
+      "n": 25,
+      "title": "Підтвердити ord_001 [manager]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "confirmed"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v4\"",
+        "x-request-id": "e23e152bc3dd"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 800,
+        "printedQuantity": null,
+        "note": null,
+        "status": "confirmed",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:50.052161Z",
+        "version": 4,
+        "allowedTransitions": [
+          "cancelled",
+          "printing"
+        ]
+      }
+    },
+    {
+      "n": 26,
+      "title": "Запустити друк ord_001 [client]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "printing"
+      },
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "aa5e850b0139"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "Роль client не може перевести в printing",
+        "code": "FORBIDDEN_TRANSITION"
+      }
+    },
+    {
+      "n": 27,
+      "title": "Запустити друк ord_001 [operator]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "printing"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v5\"",
+        "x-request-id": "7606e02adfb3"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 800,
+        "printedQuantity": null,
+        "note": null,
+        "status": "printing",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:14:45.842822Z",
+        "updatedAt": "2026-12-16T10:14:50.413754Z",
+        "version": 5,
+        "allowedTransitions": [
+          "ready"
+        ]
+      }
+    },
+    {
+      "n": 28,
+      "title": "Менеджер може все за автоматом (Скасувати ord_001 після друку → 409 стан) [manager]",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "cancelled"
+      },
+      "status": 409,
+      "reason": "Conflict",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "52cd00ea6adb"
+      },
+      "responseBody": {
+        "type": "/problems/state-conflict",
+        "title": "Недопустимий перехід",
+        "status": 409,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "printing → cancelled",
+        "code": "STATE_CONFLICT",
+        "currentStatus": "printing",
+        "allowed": [
+          "ready"
+        ]
+      }
+    },
+    {
+      "n": 29,
+      "title": "Скасувати чуже ord_002 (роль дозволена, об'єкт чужий) [client]",
+      "method": "POST",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "cancelled"
+      },
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "3216004111c8"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_002/transitions",
+        "detail": "Замовлення ord_002 не існує"
+      }
+    },
+    {
+      "n": 30,
+      "title": "Скасувати своє ord_002 [client2]",
+      "method": "POST",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "cancelled"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_002-v2\"",
+        "x-request-id": "d7a4681c3cd1"
+      },
+      "responseBody": {
+        "id": "ord_002",
+        "jobName": "Чуже замовлення",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "printedQuantity": null,
+        "note": null,
+        "status": "cancelled",
+        "owner": "client2",
+        "createdAt": "2026-12-16T10:14:46.020656Z",
+        "updatedAt": "2026-12-16T10:14:50.947615Z",
+        "version": 2,
+        "allowedTransitions": []
+      }
+    },
+    {
+      "n": 31,
+      "title": "Видалити ord_001 [client2]",
+      "method": "DELETE",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "a6c7c9cb9c8c"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_001",
+        "detail": "Замовлення ord_001 не існує"
+      }
+    },
+    {
+      "n": 32,
+      "title": "Видалити ord_001 [operator]",
+      "method": "DELETE",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 403,
+      "reason": "Forbidden",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "8d405e02d5d3"
+      },
+      "responseBody": {
+        "type": "/problems/forbidden",
+        "title": "Доступ заборонено",
+        "status": 403,
+        "instance": "/orders/ord_001",
+        "detail": "Роль operator не може order:delete"
+      }
+    },
+    {
+      "n": 33,
+      "title": "Некоректні дані: quantity=-1 [client]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": -1
+      },
+      "status": 422,
+      "reason": "Unprocessable Content",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "e602779ff781"
+      },
+      "responseBody": {
+        "type": "/problems/validation",
+        "title": "Невалідні дані запиту",
+        "status": 422,
+        "instance": "/orders",
+        "errors": [
+          {
+            "loc": [
+              "body",
+              "quantity"
+            ],
+            "msg": "Input should be greater than 0"
+          }
+        ]
+      }
+    },
+    {
+      "n": 34,
+      "title": "Некоректні дані: чужий власник у тілі [client]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "owner": "client2"
+      },
+      "status": 422,
+      "reason": "Unprocessable Content",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "cd16046e65ea"
+      },
+      "responseBody": {
+        "type": "/problems/validation",
+        "title": "Невалідні дані запиту",
+        "status": 422,
+        "instance": "/orders",
+        "errors": [
+          {
+            "loc": [
+              "body",
+              "owner"
+            ],
+            "msg": "Extra inputs are not permitted"
+          }
+        ]
+      }
+    },
+    {
+      "n": 35,
+      "title": "Некоректні дані: клієнт задає статус [client]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 500,
+        "status": "ready"
+      },
+      "status": 422,
+      "reason": "Unprocessable Content",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "b1910aad360c"
+      },
+      "responseBody": {
+        "type": "/problems/validation",
+        "title": "Невалідні дані запиту",
+        "status": 422,
+        "instance": "/orders",
+        "errors": [
+          {
+            "loc": [
+              "body",
+              "status"
+            ],
+            "msg": "Extra inputs are not permitted"
+          }
+        ]
+      }
+    },
+    {
+      "n": 36,
+      "title": "Некоректні дані без автентифікації [anon]",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "requestBody": {
+        "jobName": "Буклет",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": -1
+      },
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "dfb131408f30",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Потрібна автентифікація",
+        "status": 401,
+        "instance": "/orders",
+        "detail": "Додайте заголовок X-API-Key"
+      }
+    },
+    {
+      "n": 37,
+      "title": "Список для client",
+      "method": "GET",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "4874378229d9"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет",
+            "status": "printing",
+            "quantity": 800,
+            "createdAt": "2026-12-16T10:14:45.842822Z"
+          },
+          {
+            "id": "ord_003",
+            "jobName": "Буклет",
+            "status": "draft",
+            "quantity": 500,
+            "createdAt": "2026-12-16T10:14:46.543798Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 38,
+      "title": "Список для manager",
+      "method": "GET",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "6636766ccfbc"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет",
+            "status": "printing",
+            "quantity": 800,
+            "createdAt": "2026-12-16T10:14:45.842822Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Чуже замовлення",
+            "status": "cancelled",
+            "quantity": 500,
+            "createdAt": "2026-12-16T10:14:46.020656Z"
+          },
+          {
+            "id": "ord_003",
+            "jobName": "Буклет",
+            "status": "draft",
+            "quantity": 500,
+            "createdAt": "2026-12-16T10:14:46.543798Z"
+          },
+          {
+            "id": "ord_004",
+            "jobName": "Буклет",
+            "status": "draft",
+            "quantity": 500,
+            "createdAt": "2026-12-16T10:14:46.894663Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 39,
+      "title": "Чуже замовлення (client)",
+      "method": "GET",
+      "uri": "/orders/ord_002",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "7056f5f6058e"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_002",
+        "detail": "Замовлення ord_002 не існує"
+      }
+    },
+    {
+      "n": 40,
+      "title": "Неіснуюче замовлення (client)",
+      "method": "GET",
+      "uri": "/orders/ord_999",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 404,
+      "reason": "Not Found",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "5b07b0f45bf6"
+      },
+      "responseBody": {
+        "type": "/problems/not-found",
+        "title": "Не знайдено",
+        "status": 404,
+        "instance": "/orders/ord_999",
+        "detail": "Замовлення ord_999 не існує"
+      }
+    },
+    {
+      "n": 41,
+      "title": "Webhook без підпису",
+      "method": "POST",
+      "uri": "/webhooks/equipment",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "requestBody": {
+        "eventId": "e1",
+        "type": "job.finished",
+        "orderId": "ord_001"
+      },
+      "status": 401,
+      "reason": "Unauthorized",
+      "responseHeaders": {
+        "content-type": "application/problem+json",
+        "x-request-id": "832b4f937368",
+        "www-authenticate": "ApiKey realm=\"print-api\""
+      },
+      "responseBody": {
+        "type": "/problems/unauthenticated",
+        "title": "Невірний підпис webhook",
+        "status": 401,
+        "instance": "/webhooks/equipment"
+      }
+    }
+  ],
+  "checks": {
+    "matrix_total": 34,
+    "matrix_failed": [],
+    "client_sees_only_own": true,
+    "client_list_ids": [
+      "ord_001",
+      "ord_003"
+    ],
+    "manager_list_count": 4,
+    "foreign_equals_missing": true,
+    "webhook_without_secret": 401,
+    "secrets_in_server_log": [],
+    "deny_events_logged": {
+      "deny 401": 6,
+      "deny 403": 6,
+      "deny object": 6
+    },
+    "www_authenticate": "ApiKey realm=\"print-api\""
+  },
+  "matrix": [
+    {
+      "action": "Створити замовлення",
+      "actor": "anon",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "action": "Створити замовлення",
+      "actor": "badkey",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "action": "Створити замовлення",
+      "actor": "client",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "action": "Створити замовлення",
+      "actor": "operator",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Створити замовлення",
+      "actor": "manager",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "anon",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "badkey",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "client",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "client2",
+      "expected": 404,
+      "actual": 404,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "operator",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Читати ord_001",
+      "actor": "manager",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Історія ord_001",
+      "actor": "client",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Історія ord_001",
+      "actor": "client2",
+      "expected": 404,
+      "actual": 404,
+      "ok": true
+    },
+    {
+      "action": "Історія ord_001",
+      "actor": "operator",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Історія ord_001",
+      "actor": "manager",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Змінити ord_001 (draft)",
+      "actor": "anon",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    },
+    {
+      "action": "Змінити ord_001 (draft)",
+      "actor": "client2",
+      "expected": 404,
+      "actual": 404,
+      "ok": true
+    },
+    {
+      "action": "Змінити ord_001 (draft)",
+      "actor": "operator",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Змінити ord_001 (draft)",
+      "actor": "client",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Змінити ord_001 (draft)",
+      "actor": "manager",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "action": "Підтвердити ord_001",
+      "actor": "client",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Підтвердити ord_001",
+      "actor": "operator",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Підтвердити ord_001",
+      "actor": "manager",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "action": "Запустити друк ord_001",
+      "actor": "client",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Запустити друк ord_001",
+      "actor": "operator",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "action": "Менеджер може все за автоматом (Скасувати ord_001 після друку → 409 стан)",
+      "actor": "manager",
+      "expected": 409,
+      "actual": 409,
+      "ok": true
+    },
+    {
+      "action": "Скасувати чуже ord_002 (роль дозволена, об'єкт чужий)",
+      "actor": "client",
+      "expected": 404,
+      "actual": 404,
+      "ok": true
+    },
+    {
+      "action": "Скасувати своє ord_002",
+      "actor": "client2",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "action": "Видалити ord_001",
+      "actor": "client2",
+      "expected": 404,
+      "actual": 404,
+      "ok": true
+    },
+    {
+      "action": "Видалити ord_001",
+      "actor": "operator",
+      "expected": 403,
+      "actual": 403,
+      "ok": true
+    },
+    {
+      "action": "Некоректні дані: quantity=-1",
+      "actor": "client",
+      "expected": 422,
+      "actual": 422,
+      "ok": true
+    },
+    {
+      "action": "Некоректні дані: чужий власник у тілі",
+      "actor": "client",
+      "expected": 422,
+      "actual": 422,
+      "ok": true
+    },
+    {
+      "action": "Некоректні дані: клієнт задає статус",
+      "actor": "client",
+      "expected": 422,
+      "actual": 422,
+      "ok": true
+    },
+    {
+      "action": "Некоректні дані без автентифікації",
+      "actor": "anon",
+      "expected": 401,
+      "actual": 401,
+      "ok": true
+    }
+  ]
+}

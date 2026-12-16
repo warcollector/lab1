@@ -1,0 +1,106 @@
+INFO:     Started server process [22520]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8011 (Press CTRL+C to quit)
+2026-12-16 12:14:45,667 INFO rid=deba9f04d1c2 GET /health -> 200 1.4ms
+INFO:     127.0.0.1:65306 - "GET /health HTTP/1.1" 200 OK
+2026-12-16 12:14:45,845 INFO rid=84391dee2738 POST /orders -> 201 5.3ms
+INFO:     127.0.0.1:65309 - "POST /orders HTTP/1.1" 201 Created
+2026-12-16 12:14:46,023 INFO rid=dfbb5bc85401 POST /orders -> 201 4.6ms
+INFO:     127.0.0.1:65310 - "POST /orders HTTP/1.1" 201 Created
+2026-12-16 12:14:46,196 WARNING deny 401 no-credentials POST /orders
+2026-12-16 12:14:46,197 INFO rid=a7c0d19a530a POST /orders -> 401 0.8ms
+INFO:     127.0.0.1:65311 - "POST /orders HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:46,368 WARNING deny 401 bad-credentials POST /orders
+2026-12-16 12:14:46,368 INFO rid=7cf1a6de7654 POST /orders -> 401 0.8ms
+INFO:     127.0.0.1:65312 - "POST /orders HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:46,546 INFO rid=07bf53e8417f POST /orders -> 201 4.8ms
+INFO:     127.0.0.1:65313 - "POST /orders HTTP/1.1" 201 Created
+2026-12-16 12:14:46,720 WARNING deny 403 user=operator role=operator action=order:create
+2026-12-16 12:14:46,721 INFO rid=30e1a06785cf POST /orders -> 403 0.9ms
+INFO:     127.0.0.1:65314 - "POST /orders HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:46,897 INFO rid=e67b3f0192d3 POST /orders -> 201 4.8ms
+INFO:     127.0.0.1:65315 - "POST /orders HTTP/1.1" 201 Created
+2026-12-16 12:14:47,069 WARNING deny 401 no-credentials GET /orders/ord_001
+2026-12-16 12:14:47,069 INFO rid=8f5058115093 GET /orders/ord_001 -> 401 0.8ms
+INFO:     127.0.0.1:65316 - "GET /orders/ord_001 HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:47,240 WARNING deny 401 bad-credentials GET /orders/ord_001
+2026-12-16 12:14:47,241 INFO rid=92cc2efe2e9f GET /orders/ord_001 -> 401 0.5ms
+INFO:     127.0.0.1:65317 - "GET /orders/ord_001 HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:47,415 INFO rid=4345b68551c0 GET /orders/ord_001 -> 200 2.3ms
+INFO:     127.0.0.1:65318 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-16 12:14:47,589 WARNING deny object user=client2 (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:47,590 INFO rid=d5b6bde22796 GET /orders/ord_001 -> 404 1.5ms
+INFO:     127.0.0.1:65319 - "GET /orders/ord_001 HTTP/1.1" 404 Not Found
+2026-12-16 12:14:47,766 INFO rid=7127f125ca75 GET /orders/ord_001 -> 200 1.5ms
+INFO:     127.0.0.1:65320 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-16 12:14:47,941 INFO rid=5d3a14d78d6d GET /orders/ord_001 -> 200 1.3ms
+INFO:     127.0.0.1:65321 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-16 12:14:48,115 INFO rid=f794850501d5 GET /orders/ord_001/transitions -> 200 2.0ms
+INFO:     127.0.0.1:65322 - "GET /orders/ord_001/transitions HTTP/1.1" 200 OK
+2026-12-16 12:14:48,289 WARNING deny object user=client2 (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:48,289 INFO rid=60539a17488c GET /orders/ord_001/transitions -> 404 1.4ms
+INFO:     127.0.0.1:65323 - "GET /orders/ord_001/transitions HTTP/1.1" 404 Not Found
+2026-12-16 12:14:48,463 INFO rid=a70a76ca4521 GET /orders/ord_001/transitions -> 200 1.7ms
+INFO:     127.0.0.1:65324 - "GET /orders/ord_001/transitions HTTP/1.1" 200 OK
+2026-12-16 12:14:48,638 INFO rid=d2cb5cc03f17 GET /orders/ord_001/transitions -> 200 2.1ms
+INFO:     127.0.0.1:65325 - "GET /orders/ord_001/transitions HTTP/1.1" 200 OK
+2026-12-16 12:14:48,811 WARNING deny 401 no-credentials PATCH /orders/ord_001
+2026-12-16 12:14:48,811 INFO rid=cf5526351805 PATCH /orders/ord_001 -> 401 0.9ms
+INFO:     127.0.0.1:65326 - "PATCH /orders/ord_001 HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:48,986 WARNING deny object user=client2 (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:48,986 INFO rid=c6dcb59748c0 PATCH /orders/ord_001 -> 404 1.5ms
+INFO:     127.0.0.1:65327 - "PATCH /orders/ord_001 HTTP/1.1" 404 Not Found
+2026-12-16 12:14:49,160 WARNING deny 403 user=operator role=operator action=order:update
+2026-12-16 12:14:49,160 INFO rid=1667144bf6d1 PATCH /orders/ord_001 -> 403 1.0ms
+INFO:     127.0.0.1:65328 - "PATCH /orders/ord_001 HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:49,348 INFO rid=86facaf9cbf1 PATCH /orders/ord_001 -> 200 3.9ms
+INFO:     127.0.0.1:65329 - "PATCH /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-16 12:14:49,524 INFO rid=91aade13e871 PATCH /orders/ord_001 -> 200 4.4ms
+INFO:     127.0.0.1:65330 - "PATCH /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-16 12:14:49,701 WARNING deny 403 user=client role=client action=transition:confirmed
+2026-12-16 12:14:49,701 INFO rid=9c52601caa7d POST /orders/ord_001/transitions -> 403 2.4ms
+INFO:     127.0.0.1:65331 - "POST /orders/ord_001/transitions HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:49,877 WARNING deny 403 user=operator role=operator action=transition:confirmed
+2026-12-16 12:14:49,877 INFO rid=865111a38eb2 POST /orders/ord_001/transitions -> 403 1.5ms
+INFO:     127.0.0.1:65332 - "POST /orders/ord_001/transitions HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:50,067 INFO rid=e23e152bc3dd POST /orders/ord_001/transitions -> 201 16.3ms
+INFO:     127.0.0.1:65333 - "POST /orders/ord_001/transitions HTTP/1.1" 201 Created
+2026-12-16 12:14:50,240 WARNING deny 403 user=client role=client action=transition:printing
+2026-12-16 12:14:50,240 INFO rid=aa5e850b0139 POST /orders/ord_001/transitions -> 403 2.2ms
+INFO:     127.0.0.1:65334 - "POST /orders/ord_001/transitions HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:50,427 INFO rid=7606e02adfb3 POST /orders/ord_001/transitions -> 201 14.5ms
+INFO:     127.0.0.1:65335 - "POST /orders/ord_001/transitions HTTP/1.1" 201 Created
+2026-12-16 12:14:50,600 INFO rid=52cd00ea6adb POST /orders/ord_001/transitions -> 409 2.1ms
+INFO:     127.0.0.1:65336 - "POST /orders/ord_001/transitions HTTP/1.1" 409 Conflict
+2026-12-16 12:14:50,773 WARNING deny object user=client (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:50,774 INFO rid=3216004111c8 POST /orders/ord_002/transitions -> 404 2.2ms
+INFO:     127.0.0.1:65337 - "POST /orders/ord_002/transitions HTTP/1.1" 404 Not Found
+2026-12-16 12:14:50,962 INFO rid=d7a4681c3cd1 POST /orders/ord_002/transitions -> 201 16.1ms
+INFO:     127.0.0.1:65338 - "POST /orders/ord_002/transitions HTTP/1.1" 201 Created
+2026-12-16 12:14:51,135 WARNING deny object user=client2 (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:51,136 INFO rid=a6c7c9cb9c8c DELETE /orders/ord_001 -> 404 2.0ms
+INFO:     127.0.0.1:65339 - "DELETE /orders/ord_001 HTTP/1.1" 404 Not Found
+2026-12-16 12:14:51,308 WARNING deny 403 user=operator role=operator action=order:delete
+2026-12-16 12:14:51,309 INFO rid=8d405e02d5d3 DELETE /orders/ord_001 -> 403 0.8ms
+INFO:     127.0.0.1:65340 - "DELETE /orders/ord_001 HTTP/1.1" 403 Forbidden
+2026-12-16 12:14:51,481 INFO rid=e602779ff781 POST /orders -> 422 0.8ms
+INFO:     127.0.0.1:65341 - "POST /orders HTTP/1.1" 422 Unprocessable Content
+2026-12-16 12:14:51,653 INFO rid=cd16046e65ea POST /orders -> 422 0.8ms
+INFO:     127.0.0.1:65342 - "POST /orders HTTP/1.1" 422 Unprocessable Content
+2026-12-16 12:14:51,827 INFO rid=b1910aad360c POST /orders -> 422 0.8ms
+INFO:     127.0.0.1:65343 - "POST /orders HTTP/1.1" 422 Unprocessable Content
+2026-12-16 12:14:52,004 WARNING deny 401 no-credentials POST /orders
+2026-12-16 12:14:52,005 INFO rid=dfb131408f30 POST /orders -> 401 1.4ms
+INFO:     127.0.0.1:65344 - "POST /orders HTTP/1.1" 401 Unauthorized
+2026-12-16 12:14:52,180 INFO rid=4874378229d9 GET /orders -> 200 1.8ms
+INFO:     127.0.0.1:65345 - "GET /orders HTTP/1.1" 200 OK
+2026-12-16 12:14:52,353 INFO rid=6636766ccfbc GET /orders -> 200 1.5ms
+INFO:     127.0.0.1:65346 - "GET /orders HTTP/1.1" 200 OK
+2026-12-16 12:14:52,524 WARNING deny object user=client (чужий об'єкт, відповідь 404)
+2026-12-16 12:14:52,525 INFO rid=7056f5f6058e GET /orders/ord_002 -> 404 1.4ms
+INFO:     127.0.0.1:65347 - "GET /orders/ord_002 HTTP/1.1" 404 Not Found
+2026-12-16 12:14:52,699 INFO rid=5b07b0f45bf6 GET /orders/ord_999 -> 404 1.4ms
+INFO:     127.0.0.1:65348 - "GET /orders/ord_999 HTTP/1.1" 404 Not Found
+2026-12-16 12:14:52,872 INFO rid=832b4f937368 POST /webhooks/equipment -> 401 0.9ms
+INFO:     127.0.0.1:65350 - "POST /webhooks/equipment HTTP/1.1" 401 Unauthorized

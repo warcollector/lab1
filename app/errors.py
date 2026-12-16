@@ -30,6 +30,7 @@ def install(app: FastAPI) -> None:
         return JSONResponse(
             _body(exc.status, exc.title, exc.detail, exc.type, request.url.path, **exc.extra),
             status_code=exc.status, media_type=PROBLEM,
+            headers={"WWW-Authenticate": 'ApiKey realm="print-api"'} if exc.status == 401 else None,
         )
 
     @app.exception_handler(StarletteHTTPException)

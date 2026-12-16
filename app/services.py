@@ -9,6 +9,7 @@ from . import db
 from .errors import ApiProblem, not_found
 from .schemas import (FORMAT_MM, TRANSITION_ROLES, TRANSITIONS, OrderCreate, OrderPatch, OrderRead,
                       OrderStatus, OrderSummary, PaperGrade, TransitionCreate, TransitionRead)
+from . import security
 from .security import Principal, check_owner
 
 
@@ -103,7 +104,7 @@ def create_order(data: OrderCreate, who: Principal, idem_key: str | None) -> tup
 def get_order(order_id: str, who: Principal) -> OrderRead:
     with db.read() as conn:
         r = _row(conn, order_id)
-    check_owner(who, r["owner"])
+    check_owner(who, r["owner"], r["id"])
     return _to_read(r)
 
 
@@ -148,7 +149,7 @@ def list_orders(who: Principal, statuses: list[OrderStatus], limit: int, cursor:
 def patch_order(order_id: str, patch: OrderPatch, who: Principal, if_match: str | None) -> OrderRead:
     with db.transaction() as conn:
         r = _row(conn, order_id)
-        check_owner(who, r["owner"])
+        check_owner(who, r["owner"], r["id"])
         _check_if_match(r, if_match)
         if r["status"] != OrderStatus.draft.value:
             raise ApiProblem(409, "Конфлікт стану", f"Редагувати можна лише draft; зараз {r['status']}",
@@ -172,16 +173,17 @@ def patch_order(order_id: str, patch: OrderPatch, who: Principal, if_match: str 
 def add_transition(order_id: str, t: TransitionCreate, who: Principal, if_match: str | None) -> OrderRead:
     with db.transaction() as conn:
         r = _row(conn, order_id)
-        check_owner(who, r["owner"])
+        check_owner(who, r["owner"], r["id"])
+        if who.role != "manager" and who.role not in TRANSITION_ROLES[t.to]:   # роль — до стану: чужим стан не розкриваємо
+            security.audit.warning("deny 403 user=%s role=%s action=transition:%s", who.user, who.role, t.to.value)
+            raise ApiProblem(403, "Доступ заборонено", f"Роль {who.role} не може перевести в {t.to.value}",
+                             "/problems/forbidden", code="FORBIDDEN_TRANSITION")
         _check_if_match(r, if_match)
         old = OrderStatus(r["status"])
         if t.to not in TRANSITIONS[old]:
             raise ApiProblem(409, "Недопустимий перехід", f"{old.value} → {t.to.value}",
                              "/problems/state-conflict", code="STATE_CONFLICT",
                              currentStatus=old.value, allowed=sorted(s.value for s in TRANSITIONS[old]))
-        if who.role != "manager" and who.role not in TRANSITION_ROLES[t.to]:
-            raise ApiProblem(403, "Доступ заборонено", f"Роль {who.role} не може перевести в {t.to.value}",
-                             "/problems/forbidden", code="FORBIDDEN_TRANSITION")
         printed = r["printed_quantity"]
         if t.to == OrderStatus.ready:
             if t.printedQuantity is None:
@@ -208,7 +210,7 @@ def delete_draft(order_id: str, who: Principal) -> None:
     """DELETE лише для чернетки. Скасування підтвердженого — це перехід cancelled, а не DELETE."""
     with db.transaction() as conn:
         r = _row(conn, order_id)
-        check_owner(who, r["owner"])
+        check_owner(who, r["owner"], r["id"])
         if r["status"] != OrderStatus.draft.value:
             raise ApiProblem(409, "Конфлікт стану", "Видалити можна лише draft; використайте перехід cancelled",
                              "/problems/state-conflict", code="STATE_CONFLICT")

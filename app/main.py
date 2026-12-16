@@ -14,6 +14,7 @@ from . import db, errors, services
 from .errors import ApiProblem
 from .schemas import (OrderCreate, OrderPage, OrderPatch, OrderRead, OrderStatus, PaperGrade, TransitionCreate,
                       TransitionRead)
+from . import security
 from .security import Principal, current_principal, require
 
 log = logging.getLogger("print-api")
@@ -22,6 +23,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    security.check_startup()
     db.init_db()
     yield
 
@@ -135,7 +137,7 @@ def order_history(order_id: str, who: Who):
 def equipment_webhook(event: dict, x_webhook_secret: Annotated[str | None, Header()] = None):
     """Лабораторна 7: приймає події симулятора. Повтор тієї самої події не змінює стан вдруге."""
     import os
-    if x_webhook_secret != os.getenv("WEBHOOK_SECRET", "test-webhook-secret"):
+    if not security.webhook_secret_ok(x_webhook_secret):
         raise ApiProblem(401, "Невірний підпис webhook", "", "/problems/unauthenticated")
     if "eventId" not in event:
         raise ApiProblem(422, "Немає eventId", "", "/problems/validation")
