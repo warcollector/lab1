@@ -61,7 +61,8 @@ def paper_grades():
 
 
 @app.post("/orders", status_code=201, response_model=OrderRead, tags=["orders"],
-          responses={200: {"description": "Повтор з тим самим Idempotency-Key"}, 401: PROBLEM, 422: PROBLEM})
+          responses={200: {"description": "Повтор з тим самим Idempotency-Key"}, 401: PROBLEM, 409: PROBLEM,
+                     422: PROBLEM})
 def create_order(body: OrderCreate, who: Who, response: Response,
                  idempotency_key: Annotated[str | None, Header(max_length=100)] = None):
     require(who, "order:create")

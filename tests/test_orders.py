@@ -52,6 +52,15 @@ def test_idempotency_key_prevents_duplicate(api):
     assert len(api.get("/orders", headers=CLIENT).json()["items"]) == 1
 
 
+def test_idempotency_key_reused_with_other_body_409(api):
+    h = {**CLIENT, "Idempotency-Key": "try-2"}
+    first = api.post("/orders", json=ORDER, headers=h).json()
+    r = api.post("/orders", json={**ORDER, "quantity": 999}, headers=h)
+    assert r.status_code == 409 and r.json()["code"] == "IDEMPOTENCY_KEY_REUSED"
+    assert r.json()["orderId"] == first["id"]
+    assert len(api.get("/orders", headers=CLIENT).json()["items"]) == 1
+
+
 # ---------- автентифікація / авторизація ----------
 
 def test_no_key_401(api):

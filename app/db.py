@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
     owner       TEXT NOT NULL,
     order_id    TEXT NOT NULL,
     created_at  TEXT NOT NULL,
+    body_hash   TEXT NOT NULL,                 -- той самий ключ з іншим тілом -> 409
     PRIMARY KEY (key, owner)
 );
 CREATE TABLE IF NOT EXISTS processed_events (

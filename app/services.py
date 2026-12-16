@@ -1,5 +1,6 @@
 """Сервісний шар: бізнес-правила. Маршрути не знають SQL, SQL не знає HTTP."""
 import base64
+import hashlib
 import json
 import sqlite3
 from datetime import datetime, timezone
@@ -71,10 +72,15 @@ def list_paper() -> list[PaperGrade]:
 
 def create_order(data: OrderCreate, who: Principal, idem_key: str | None) -> tuple[OrderRead, bool]:
     """Повертає (замовлення, створено_нове). Idempotency-Key розпізнає повтор після тайм-ауту."""
+    body_hash = hashlib.sha256(data.model_dump_json().encode()).hexdigest()
     with db.transaction() as conn:
         if idem_key:
-            hit = conn.execute("SELECT order_id FROM idempotency_keys WHERE key = ? AND owner = ?",
+            hit = conn.execute("SELECT order_id, body_hash FROM idempotency_keys WHERE key = ? AND owner = ?",
                                (idem_key, who.user)).fetchone()
+            if hit and hit["body_hash"] != body_hash:
+                raise ApiProblem(409, "Ключ уже використано", "Idempotency-Key належить іншій операції; для "
+                                 "нового замовлення згенеруйте новий ключ", "/problems/idempotency-conflict",
+                                 code="IDEMPOTENCY_KEY_REUSED", orderId=hit["order_id"])
             if hit:
                 return _to_read(_row(conn, hit["order_id"])), False
         _check_paper(conn, data.paperGradeId)
@@ -90,7 +96,7 @@ def create_order(data: OrderCreate, who: Principal, idem_key: str | None) -> tup
         conn.execute("INSERT INTO transitions (order_id, from_status, to_status, at, actor) VALUES (?,?,?,?,?)",
                      (oid, None, "draft", ts, who.user))
         if idem_key:
-            conn.execute("INSERT INTO idempotency_keys VALUES (?,?,?,?)", (idem_key, who.user, oid, ts))
+            conn.execute("INSERT INTO idempotency_keys VALUES (?,?,?,?,?)", (idem_key, who.user, oid, ts, body_hash))
         return _to_read(_row(conn, oid)), True
 
 
