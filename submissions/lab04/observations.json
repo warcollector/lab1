@@ -1,0 +1,1139 @@
+{
+  "requests": [
+    {
+      "n": 1,
+      "title": "Створення «Буклет весна»",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Буклет весна"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_001",
+        "etag": "\"ord_001-v1\"",
+        "x-request-id": "1a31571e5dc4"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет весна",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.479464Z",
+        "updatedAt": "2026-12-16T10:05:06.479464Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "Створення «Буклет літо»",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Буклет літо"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_002",
+        "etag": "\"ord_002-v1\"",
+        "x-request-id": "6e9208909890"
+      },
+      "responseBody": {
+        "id": "ord_002",
+        "jobName": "Буклет літо",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.688022Z",
+        "updatedAt": "2026-12-16T10:05:06.688022Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "Створення «Каталог 100%»",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Каталог 100%"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_003",
+        "etag": "\"ord_003-v1\"",
+        "x-request-id": "4604c0d688a0"
+      },
+      "responseBody": {
+        "id": "ord_003",
+        "jobName": "Каталог 100%",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.869825Z",
+        "updatedAt": "2026-12-16T10:05:06.869825Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "Створення «Листівка_А»",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Листівка_А"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_004",
+        "etag": "\"ord_004-v1\"",
+        "x-request-id": "1e71f7552ccb"
+      },
+      "responseBody": {
+        "id": "ord_004",
+        "jobName": "Листівка_А",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:07.053937Z",
+        "updatedAt": "2026-12-16T10:05:07.053937Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "title": "Створення «Плакат»",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Плакат"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_005",
+        "etag": "\"ord_005-v1\"",
+        "x-request-id": "27f40190e2fa"
+      },
+      "responseBody": {
+        "id": "ord_005",
+        "jobName": "Плакат",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:07.236003Z",
+        "updatedAt": "2026-12-16T10:05:07.236003Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "Підтвердження ord_001",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "confirmed"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v2\"",
+        "x-request-id": "48c12e8af24f"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет весна",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "confirmed",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.479464Z",
+        "updatedAt": "2026-12-16T10:05:07.419308Z",
+        "version": 2,
+        "allowedTransitions": [
+          "cancelled",
+          "printing"
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "Підтвердження ord_002",
+      "method": "POST",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "confirmed"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_002-v2\"",
+        "x-request-id": "39d59f399d46"
+      },
+      "responseBody": {
+        "id": "ord_002",
+        "jobName": "Буклет літо",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "confirmed",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.688022Z",
+        "updatedAt": "2026-12-16T10:05:07.603217Z",
+        "version": 2,
+        "allowedTransitions": [
+          "cancelled",
+          "printing"
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "Запуск друку ord_002",
+      "method": "POST",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "printing"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_002-v3\"",
+        "x-request-id": "a6c7e4a32267"
+      },
+      "responseBody": {
+        "id": "ord_002",
+        "jobName": "Буклет літо",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "printing",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.688022Z",
+        "updatedAt": "2026-12-16T10:05:07.787202Z",
+        "version": 3,
+        "allowedTransitions": [
+          "ready"
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "title": "ДО перезапуску: список",
+      "method": "GET",
+      "uri": "/orders?limit=100",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "8c2640950376"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Буклет літо",
+            "status": "printing",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.688022Z"
+          },
+          {
+            "id": "ord_003",
+            "jobName": "Каталог 100%",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.869825Z"
+          },
+          {
+            "id": "ord_004",
+            "jobName": "Листівка_А",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.053937Z"
+          },
+          {
+            "id": "ord_005",
+            "jobName": "Плакат",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.236003Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 10,
+      "title": "ДО перезапуску: історія ord_002",
+      "method": "GET",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "f07b3d2b1c48"
+      },
+      "responseBody": [
+        {
+          "id": 2,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:05:06.688022Z",
+          "actor": "client",
+          "reason": null
+        },
+        {
+          "id": 7,
+          "fromStatus": "draft",
+          "toStatus": "confirmed",
+          "at": "2026-12-16T10:05:07.603217Z",
+          "actor": "manager",
+          "reason": null
+        },
+        {
+          "id": 8,
+          "fromStatus": "confirmed",
+          "toStatus": "printing",
+          "at": "2026-12-16T10:05:07.787202Z",
+          "actor": "operator",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "title": "ПІСЛЯ перезапуску: список",
+      "method": "GET",
+      "uri": "/orders?limit=100",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "a4d1fa7f8071"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Буклет літо",
+            "status": "printing",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.688022Z"
+          },
+          {
+            "id": "ord_003",
+            "jobName": "Каталог 100%",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.869825Z"
+          },
+          {
+            "id": "ord_004",
+            "jobName": "Листівка_А",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.053937Z"
+          },
+          {
+            "id": "ord_005",
+            "jobName": "Плакат",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.236003Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 12,
+      "title": "ПІСЛЯ перезапуску: історія ord_002",
+      "method": "GET",
+      "uri": "/orders/ord_002/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "1852c011eaf0"
+      },
+      "responseBody": [
+        {
+          "id": 2,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:05:06.688022Z",
+          "actor": "client",
+          "reason": null
+        },
+        {
+          "id": 7,
+          "fromStatus": "draft",
+          "toStatus": "confirmed",
+          "at": "2026-12-16T10:05:07.603217Z",
+          "actor": "manager",
+          "reason": null
+        },
+        {
+          "id": 8,
+          "fromStatus": "confirmed",
+          "toStatus": "printing",
+          "at": "2026-12-16T10:05:07.787202Z",
+          "actor": "operator",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "title": "Пошук q=буклет (регістр не важливий)",
+      "method": "GET",
+      "uri": "/orders?q=%D0%B1%D1%83%D0%BA%D0%BB%D0%B5%D1%82",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "2a0d1163662a"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Буклет літо",
+            "status": "printing",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.688022Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 14,
+      "title": "Пошук q=% (шукається буквально)",
+      "method": "GET",
+      "uri": "/orders?q=%25",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "7ab9890ac093"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_003",
+            "jobName": "Каталог 100%",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.869825Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 15,
+      "title": "Пошук + фільтр: q=буклет, status=confirmed",
+      "method": "GET",
+      "uri": "/orders?q=%D0%B1%D1%83%D0%BA%D0%BB%D0%B5%D1%82&status=confirmed",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "8d39a6f29c31"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 16,
+      "title": "Фільтр: status=confirmed або printing",
+      "method": "GET",
+      "uri": "/orders?status=confirmed&status=printing",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "10da0707a406"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Буклет літо",
+            "status": "printing",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.688022Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 17,
+      "title": "Пагінація: сторінка 1 (limit=2)",
+      "method": "GET",
+      "uri": "/orders?limit=2",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "89367bba282c"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_001",
+            "jobName": "Буклет весна",
+            "status": "confirmed",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.479464Z"
+          },
+          {
+            "id": "ord_002",
+            "jobName": "Буклет літо",
+            "status": "printing",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.688022Z"
+          }
+        ],
+        "nextCursor": "WyIyMDI2LTEyLTE2VDEwOjA1OjA2LjY4ODAyMiswMDowMCIsIDJd"
+      }
+    },
+    {
+      "n": 18,
+      "title": "Новий запис між запитами",
+      "method": "POST",
+      "uri": "/orders",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "jobName": "Новий між сторінками"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "location": "/orders/ord_006",
+        "etag": "\"ord_006-v1\"",
+        "x-request-id": "ba9715eebc1c"
+      },
+      "responseBody": {
+        "id": "ord_006",
+        "jobName": "Новий між сторінками",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "draft",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:10.267464Z",
+        "updatedAt": "2026-12-16T10:05:10.267464Z",
+        "version": 1,
+        "allowedTransitions": [
+          "cancelled",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "n": 19,
+      "title": "Пагінація: сторінка 2 (limit=2)",
+      "method": "GET",
+      "uri": "/orders?limit=2&cursor=WyIyMDI2LTEyLTE2VDEwOjA1OjA2LjY4ODAyMiswMDowMCIsIDJd",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "0c101be0f140"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_003",
+            "jobName": "Каталог 100%",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:06.869825Z"
+          },
+          {
+            "id": "ord_004",
+            "jobName": "Листівка_А",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.053937Z"
+          }
+        ],
+        "nextCursor": "WyIyMDI2LTEyLTE2VDEwOjA1OjA3LjA1MzkzNyswMDowMCIsIDRd"
+      }
+    },
+    {
+      "n": 20,
+      "title": "Пагінація: сторінка 3 (limit=2)",
+      "method": "GET",
+      "uri": "/orders?limit=2&cursor=WyIyMDI2LTEyLTE2VDEwOjA1OjA3LjA1MzkzNyswMDowMCIsIDRd",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "70fc385bc9f2"
+      },
+      "responseBody": {
+        "items": [
+          {
+            "id": "ord_005",
+            "jobName": "Плакат",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:07.236003Z"
+          },
+          {
+            "id": "ord_006",
+            "jobName": "Новий між сторінками",
+            "status": "draft",
+            "quantity": 300,
+            "createdAt": "2026-12-16T10:05:10.267464Z"
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    {
+      "n": 21,
+      "title": "Стан ord_001 перед збоєм",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v2\"",
+        "x-request-id": "c1af83696745"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет весна",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "confirmed",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.479464Z",
+        "updatedAt": "2026-12-16T10:05:07.419308Z",
+        "version": 2,
+        "allowedTransitions": [
+          "cancelled",
+          "printing"
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "title": "Перехід confirmed → printing при збої журналу",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "printing"
+      },
+      "status": 500,
+      "reason": "Internal Server Error",
+      "responseHeaders": {
+        "content-type": "application/problem+json"
+      },
+      "responseBody": {
+        "type": "/problems/internal",
+        "title": "Внутрішня помилка сервера",
+        "status": 500,
+        "instance": "/orders/ord_001/transitions",
+        "detail": "Спробуйте пізніше; для звернення назвіть значення X-Request-Id"
+      }
+    },
+    {
+      "n": 23,
+      "title": "Стан ord_001 після збою",
+      "method": "GET",
+      "uri": "/orders/ord_001",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v2\"",
+        "x-request-id": "db2c9e3ba58d"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет весна",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "confirmed",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.479464Z",
+        "updatedAt": "2026-12-16T10:05:07.419308Z",
+        "version": 2,
+        "allowedTransitions": [
+          "cancelled",
+          "printing"
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "title": "Журнал ord_001 після збою",
+      "method": "GET",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": null,
+      "status": 200,
+      "reason": "OK",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "x-request-id": "6f17ce7f41de"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "fromStatus": null,
+          "toStatus": "draft",
+          "at": "2026-12-16T10:05:06.479464Z",
+          "actor": "client",
+          "reason": null
+        },
+        {
+          "id": 6,
+          "fromStatus": "draft",
+          "toStatus": "confirmed",
+          "at": "2026-12-16T10:05:07.419308Z",
+          "actor": "manager",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "title": "Той самий перехід після усунення збою",
+      "method": "POST",
+      "uri": "/orders/ord_001/transitions",
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "X-API-Key": "test-***-key"
+      },
+      "requestBody": {
+        "to": "printing"
+      },
+      "status": 201,
+      "reason": "Created",
+      "responseHeaders": {
+        "content-type": "application/json",
+        "etag": "\"ord_001-v3\"",
+        "x-request-id": "81492c01a344"
+      },
+      "responseBody": {
+        "id": "ord_001",
+        "jobName": "Буклет весна",
+        "customer": "ТОВ Вигадана Друкарня",
+        "format": "A5",
+        "widthMm": 148,
+        "heightMm": 210,
+        "paperGradeId": "coated-130",
+        "quantity": 300,
+        "printedQuantity": null,
+        "note": null,
+        "status": "printing",
+        "owner": "client",
+        "createdAt": "2026-12-16T10:05:06.479464Z",
+        "updatedAt": "2026-12-16T10:05:11.684279Z",
+        "version": 3,
+        "allowedTransitions": [
+          "ready"
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "restart": {
+      "before": [
+        [
+          "ord_001",
+          "confirmed"
+        ],
+        [
+          "ord_002",
+          "printing"
+        ],
+        [
+          "ord_003",
+          "draft"
+        ],
+        [
+          "ord_004",
+          "draft"
+        ],
+        [
+          "ord_005",
+          "draft"
+        ]
+      ],
+      "after": [
+        [
+          "ord_001",
+          "confirmed"
+        ],
+        [
+          "ord_002",
+          "printing"
+        ],
+        [
+          "ord_003",
+          "draft"
+        ],
+        [
+          "ord_004",
+          "draft"
+        ],
+        [
+          "ord_005",
+          "draft"
+        ]
+      ],
+      "same_orders": true,
+      "same_history": true,
+      "history_statuses": [
+        "draft",
+        "confirmed",
+        "printing"
+      ]
+    },
+    "pagination": {
+      "pages": [
+        [
+          "ord_001",
+          "ord_002"
+        ],
+        [
+          "ord_003",
+          "ord_004"
+        ],
+        [
+          "ord_005",
+          "ord_006"
+        ]
+      ],
+      "no_duplicates": true,
+      "all_old_orders_seen": true,
+      "order_is_stable": true
+    },
+    "integrity": [
+      {
+        "title": "CHECK: quantity = 0",
+        "rejected": true,
+        "error": "CHECK constraint failed: quantity > 0"
+      },
+      {
+        "title": "FOREIGN KEY: невідомий матеріал",
+        "rejected": true,
+        "error": "FOREIGN KEY constraint failed"
+      },
+      {
+        "title": "FOREIGN KEY: журнал без замовлення",
+        "rejected": true,
+        "error": "FOREIGN KEY constraint failed"
+      },
+      {
+        "title": "UNIQUE: дублікат зовнішнього id",
+        "rejected": true,
+        "error": "UNIQUE constraint failed: orders.id"
+      }
+    ],
+    "atomicity": {
+      "failed_status": 500,
+      "status_before": "confirmed",
+      "status_after_fail": "confirmed",
+      "version_before": 2,
+      "version_after_fail": 2,
+      "journal_after_fail": [
+        "draft",
+        "confirmed"
+      ],
+      "retry_status": 201,
+      "leaked_internals": false
+    },
+    "schema_version": 2
+  }
+}

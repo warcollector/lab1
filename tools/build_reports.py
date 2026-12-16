@@ -149,7 +149,7 @@ def table(d, header, rows, widths_cm, size=10, caption=None):
     return t
 
 
-def title_page(d, n, topic):
+def title_page(d, n, topic, student=None, group=None):
     for line in ("МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ", "НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ «ЛЬВІВСЬКА ПОЛІТЕХНІКА»",
                  "Інститут поліграфії та медійних технологій",
                  "Кафедра комп’ютерних технологій у видавничо-поліграфічних процесах"):
@@ -162,7 +162,8 @@ def title_page(d, n, topic):
     para(d, "з дисципліни «Розробка програмних інтерфейсів» (В 2.2)", align="c")
     for _ in range(5):
         d.add_paragraph()
-    for line in ("Виконав(ла): студент(ка) групи ________", f"{BLANK}", "",
+    who = (f"Виконав: студент групи {group}", student) if student else ("Виконав(ла): студент(ка) групи ________", BLANK)
+    for line in (*who, "",
                  "Перевірив: асистент кафедри, д-р філософії", "Карпин Р."):
         p = para(d, line, align="r")
     for _ in range(4):
@@ -217,7 +218,8 @@ CONCLUSION = {
 def lab01():
     obs = json.loads((ROOT / "submissions/lab01/observations.json").read_text(encoding="utf-8"))
     d = new_doc()
-    title_page(d, 1, "Дослідження HTTP API")
+    import os  # ПІБ і група передаються лише через середовище на момент збірки, у код не записуються
+    title_page(d, 1, "Дослідження HTTP API", os.getenv("STUDENT_NAME"), os.getenv("STUDENT_GROUP"))
 
     d.add_heading("1. Мета роботи", 1)
     para(d, "Налаштувати Git і клієнт HTTP; виконати різні запити до власного демонстраційного сервісу "
@@ -331,7 +333,8 @@ def lab01():
 
 def lab02():
     d = new_doc()
-    title_page(d, 2, "Проєктування API поліграфічних замовлень")
+    import os  # ПІБ і група передаються лише через середовище на момент збірки, у код не записуються
+    title_page(d, 2, "Проєктування API поліграфічних замовлень", os.getenv("STUDENT_NAME"), os.getenv("STUDENT_GROUP"))
 
     d.add_heading("1. Мета роботи", 1)
     para(d, "Визначити ресурси, поля, обов’язковість і допустимі переходи станів замовлення; описати контракт "

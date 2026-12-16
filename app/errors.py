@@ -1,4 +1,5 @@
 """Помилки у форматі Problem Details (RFC 9457): application/problem+json."""
+import logging
 from http import HTTPStatus
 
 from fastapi import FastAPI, Request
@@ -45,6 +46,15 @@ def install(app: FastAPI) -> None:
         return JSONResponse(_body(exc.status_code, HTTPStatus(exc.status_code).phrase, detail, "about:blank",
                                   request.url.path), status_code=exc.status_code, media_type=PROBLEM,
                             headers=headers)
+
+    @app.exception_handler(Exception)
+    async def _unhandled(request: Request, exc: Exception):
+        """Внутрішня помилка: у журнал — тип і шлях (без тіла запиту й секретів), клієнту — загальна відповідь."""
+        logging.getLogger("print-api").error("unhandled %s at %s %s", type(exc).__name__, request.method,
+                                             request.url.path)
+        return JSONResponse(_body(500, "Внутрішня помилка сервера", "Спробуйте пізніше; для звернення "
+                                  "назвіть значення X-Request-Id", "/problems/internal", request.url.path),
+                            status_code=500, media_type=PROBLEM)
 
     @app.exception_handler(RequestValidationError)
     async def _validation(request: Request, exc: RequestValidationError):

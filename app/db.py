@@ -64,13 +64,35 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(db_path(), isolation_level=None)  # транзакції керуємо вручну
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    # SQLite LIKE ігнорує регістр лише для ASCII; для кирилиці згортаємо регістр самі
+    conn.create_function("casefold", 1, lambda s: s.casefold() if isinstance(s, str) else s, deterministic=True)
     return conn
 
 
+MIGRATIONS = {
+    1: SCHEMA,                                           # v1: таблиці
+    2: """                                               -- v2: індекси під фільтр і стабільну пагінацію
+        CREATE INDEX IF NOT EXISTS idx_orders_status_created ON orders(status, created_at, seq);
+        CREATE INDEX IF NOT EXISTS idx_orders_owner_created  ON orders(owner, created_at, seq);
+        CREATE INDEX IF NOT EXISTS idx_transitions_order     ON transitions(order_id, id);
+    """,
+}
+
+
+def schema_version() -> int:
+    with read() as conn:
+        return conn.execute("PRAGMA user_version").fetchone()[0]
+
+
 def init_db() -> None:
+    """Ініціалізація = застосування міграцій, яких ще немає (версія зберігається в PRAGMA user_version)."""
     conn = connect()
     try:
-        conn.executescript(SCHEMA)
+        current = conn.execute("PRAGMA user_version").fetchone()[0]
+        for version in sorted(MIGRATIONS):
+            if version > current:
+                conn.executescript(MIGRATIONS[version])
+                conn.execute(f"PRAGMA user_version = {version}")
         conn.executemany("INSERT OR IGNORE INTO paper_grades VALUES (?,?,?,?)", SEED_PAPER)
     finally:
         conn.close()

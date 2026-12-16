@@ -77,9 +77,10 @@ def create_order(body: OrderCreate, who: Who, response: Response,
 def list_orders(who: Who,
                 status_: Annotated[list[OrderStatus], Query(alias="status")] = [],
                 limit: Annotated[int, Query(ge=1, le=100)] = 20,
-                cursor: str | None = None):
+                cursor: str | None = None,
+                q: Annotated[str | None, Query(max_length=100, description="Пошук за jobName або customer")] = None):
     require(who, "order:read")
-    items, next_cursor = services.list_orders(who, status_, limit, cursor)
+    items, next_cursor = services.list_orders(who, status_, limit, cursor, q)
     return OrderPage(items=items, nextCursor=next_cursor)
 
 

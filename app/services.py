@@ -120,13 +120,16 @@ def _decode_cursor(cursor: str) -> tuple[str, int]:
                          code="INVALID_CURSOR")
 
 
-def list_orders(who: Principal, statuses: list[OrderStatus], limit: int, cursor: str | None):
+def list_orders(who: Principal, statuses: list[OrderStatus], limit: int, cursor: str | None, q: str | None = None):
     """Курсорна пагінація зі стабільним порядком (createdAt, seq). Кілька status = АБО."""
     where, args = [], []
     if who.role == "client":
         where.append("owner = ?"); args.append(who.user)
     if statuses:
         where.append(f"status IN ({','.join('?' * len(statuses))})"); args += [s.value for s in statuses]
+    if q:  # пошук за назвою роботи або замовником; % і _ шукаються як звичайні символи
+        like = "%" + q.casefold().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        where.append("(casefold(job_name) LIKE ? ESCAPE '\\' OR casefold(customer) LIKE ? ESCAPE '\\')"); args += [like, like]
     if cursor:
         c_at, c_seq = _decode_cursor(cursor)
         where.append("(created_at > ? OR (created_at = ? AND seq > ?))"); args += [c_at, c_at, c_seq]
