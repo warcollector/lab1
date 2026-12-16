@@ -382,7 +382,7 @@ def lab02():
     d.add_heading("5. Специфікація OpenAPI", 1)
     para(d, "Файл `openapi-lab02.yaml` (OpenAPI 3.1.0). Операції:")
     table(d, ["operationId", "Метод і шлях", "Успіх", "Помилки"], [
-        ["createOrder", "POST /orders", "201 + Location, ETag; 200 при повторі з Idempotency-Key", "401, 422"],
+        ["createOrder", "POST /orders", "201 + Location, ETag; 200 при повторі з Idempotency-Key", "401, 409, 422"],
         ["listOrders", "GET /orders?status&limit&cursor", "200 (сторінка, nextCursor)", "401, 422"],
         ["getOrder", "GET /orders/{orderId}", "200 + ETag; 304 з If-None-Match", "401, 404"],
         ["changeOrderStatus", "POST /orders/{orderId}/transitions", "201", "403, 404, 409, 412"],
@@ -441,12 +441,33 @@ Content-Type: application/problem+json
     para(d, "Спроєктовано ресурсну модель замовлення з чотирма ресурсами, розділено поля клієнта й сервера, "
             "описано автомат із п’яти станів і правила переходів за ролями. Контракт оформлено в OpenAPI 3.1, він "
             "проходить валідацію і містить приклади успіху та помилок. Ті самі правила реалізовано в сервісі й "
-            "покрито автоматичними перевірками (`pytest`, 33 тести).")
+            "покрито автоматичними перевірками (`pytest`, 34 тести).")
 
-    d.add_heading("9. Склад архіву", 1)
+    d.add_heading("9. Посилання на код", 1)
+    table(d, ["Що", "Посилання"], [
+        ["Репозиторій", "https://github.com/warcollector/lab1"],
+        ["Специфікація OpenAPI", "https://github.com/warcollector/lab1/blob/lab02-final/docs/openapi-lab02.yaml"],
+        ["Автомат станів і схеми", "https://github.com/warcollector/lab1/blob/lab02-final/app/schemas.py"],
+        ["Правила переходів", "https://github.com/warcollector/lab1/blob/lab02-final/app/services.py"],
+        ["Тег / коміт", f"`lab02-final` / `{commit('lab02-final')}`"],
+    ], [5, 11])
+
+    d.add_heading("10. Коротке пояснення для захисту", 1)
+    bullets(d, [
+        "Ресурси відображають предметну область: замовлення, його переходи, довідник паперу; а не назви кнопок чи функцій.",
+        "Зміна стану — окремий ресурс `transitions`: перехід має автора, час, причину і правила, а `PATCH status` дозволив би оминути автомат.",
+        "Скасування — перехід у `cancelled` з історією; DELETE лише для чернетки.",
+        "Синтаксична валідація (тип, межі, невідоме поле) — 422 від схеми; бізнес-правила (матеріал недоступний, не draft) — сервіс із кодом `code`; право на дію — окремо (401/403/404).",
+        "Окремі схеми введення і читання: клієнт не може задати `id`, `status`, `printedQuantity`.",
+        "409 — конфлікт зі станом (недопустимий перехід, повторний ключ з іншим тілом); 412 — застарілий ETag; різні випадки — різні тести.",
+        "Курсор замість offset: нові записи між запитами не дублюють сторінки; порядок стабільний (`createdAt`, `id`).",
+        "Приклад не замінює схему: правила в `components/schemas`, приклади лише пояснюють.",
+    ], size=13)
+
+    d.add_heading("11. Склад архіву", 1)
     bullets(d, ["`openapi-lab02.yaml` — специфікація", "`state-diagram.png` — діаграма станів",
                 "цей звіт"], size=12)
-    out = ROOT / "submissions/lab02/Звіт_ЛР02.docx"
+    out = ROOT / "submissions/lab02/Звіт_ЛР02_фінал.docx"
     d.save(out); return out
 
 

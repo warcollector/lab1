@@ -47,6 +47,17 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/OrderRead' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: Idempotency-Key уже використано для іншого тіла запиту
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              example:
+                type: /problems/idempotency-conflict
+                title: Ключ уже використано
+                status: 409
+                code: IDEMPOTENCY_KEY_REUSED
+                orderId: ord_041
         '422':
           description: Невалідні дані (тип, межі, невідоме поле, недоступний матеріал)
           content:
