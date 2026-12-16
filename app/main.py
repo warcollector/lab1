@@ -2,15 +2,19 @@
 
 Запуск:  uvicorn app.main:app --reload       Документація: http://127.0.0.1:8000/docs
 """
+import asyncio
 import logging
+import os
+import re
 import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Annotated
 
+from fastapi.responses import JSONResponse
 from fastapi import Depends, FastAPI, Header, Query, Request, Response, status
 
-from . import db, errors, services
+from . import db, errors, integration, services
 from .errors import ApiProblem
 from .schemas import (OrderCreate, OrderPage, OrderPatch, OrderRead, OrderStatus, PaperGrade, TransitionCreate,
                       TransitionRead)
@@ -18,14 +22,27 @@ from . import security
 from .security import Principal, current_principal, require
 
 log = logging.getLogger("print-api")
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(), format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     security.check_startup()
     db.init_db()
+    task = None
+    interval = float(os.getenv("POLL_INTERVAL", "0"))      # 0 = фонове опитування вимкнено
+    if interval > 0:
+        async def loop():
+            while True:
+                try:
+                    await asyncio.to_thread(integration.poll_once)
+                except Exception as e:                       # тимчасовий збій не зупиняє цикл
+                    log.warning("poll failed: %s", type(e).__name__)
+                await asyncio.sleep(interval)
+        task = asyncio.create_task(loop())
     yield
+    if task:
+        task.cancel()
 
 
 app = FastAPI(
@@ -40,21 +57,60 @@ Who = Annotated[Principal, Depends(current_principal)]
 PROBLEM = {"model": dict, "content": {"application/problem+json": {}}}
 
 
+STATS = {"started": time.time(), "requests": 0, "by_class": {"2xx": 0, "3xx": 0, "4xx": 0, "5xx": 0}, "total_ms": 0.0}
+_RID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
 @app.middleware("http")
 async def request_id_and_timing(request: Request, call_next):
-    """Ідентифікатор обміну (X-Request-Id) для діагностики + журнал без персональних даних."""
-    rid = request.headers.get("X-Request-Id") or uuid.uuid4().hex[:12]
+    """X-Request-Id для діагностики + безпечний журнал: метод, шлях, код, тривалість. Без заголовків, тіл і query."""
+    given = request.headers.get("X-Request-Id", "")
+    rid = given if _RID.match(given) else uuid.uuid4().hex[:12]     # чужий рядок не потрапляє в журнал (захист від log injection)
     start = time.perf_counter()
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except Exception as exc:                                         # непередбачена помилка: журнал без тіла запиту
+        log.error("rid=%s %s %s -> 500 unhandled %s", rid, request.method, request.url.path, type(exc).__name__)
+        response = JSONResponse(errors._body(500, "Внутрішня помилка сервера", "Для звернення назвіть X-Request-Id",
+                                             "/problems/internal", request.url.path),
+                                status_code=500, media_type=errors.PROBLEM)
+    ms = (time.perf_counter() - start) * 1000
     response.headers["X-Request-Id"] = rid
-    log.info("rid=%s %s %s -> %s %.1fms", rid, request.method, request.url.path, response.status_code,
-             (time.perf_counter() - start) * 1000)
+    STATS["requests"] += 1; STATS["total_ms"] += ms
+    STATS["by_class"][f"{response.status_code // 100}xx"] = STATS["by_class"].get(f"{response.status_code // 100}xx", 0) + 1
+    log.info("rid=%s %s %s -> %s %.1fms", rid, request.method, request.url.path, response.status_code, ms)
     return response
 
 
 @app.get("/health", tags=["service"])
 def health():
+    """Живість: процес відповідає (без перевірки залежностей)."""
     return {"status": "ok"}
+
+
+@app.get("/ready", tags=["service"], responses={503: {"description": "Не готовий"}})
+def ready():
+    """Готовність: база доступна, схема потрібної версії. Саме її перевіряє оркестратор перед трафіком."""
+    try:
+        version = db.schema_version()
+        with db.read() as conn:
+            conn.execute("SELECT 1 FROM orders LIMIT 1")
+    except Exception as exc:
+        log.error("not ready: %s", type(exc).__name__)
+        raise ApiProblem(503, "Сервіс не готовий", "", "/problems/not-ready", code="NOT_READY")
+    if version < max(db.MIGRATIONS):
+        raise ApiProblem(503, "Схема бази застаріла", f"{version} < {max(db.MIGRATIONS)}", "/problems/not-ready", code="NOT_READY")
+    return {"status": "ready", "schemaVersion": version}
+
+
+@app.get("/metrics", tags=["service"])
+def metrics(who: Who):
+    """Лічильники для контролю працездатності: запити, частка помилок, середня тривалість (лише менеджер)."""
+    require(who, "integration:sync")
+    n = max(STATS["requests"], 1)
+    return {"uptimeSeconds": round(time.time() - STATS["started"]), "requests": STATS["requests"],
+            "byClass": STATS["by_class"], "errorRate5xx": round(STATS["by_class"]["5xx"] / n, 4),
+            "avgMs": round(STATS["total_ms"] / n, 2)}
 
 
 @app.get("/paper-grades", response_model=list[PaperGrade], tags=["catalog"])
@@ -136,10 +192,21 @@ def order_history(order_id: str, who: Who):
 @app.post("/webhooks/equipment", status_code=202, tags=["integration"])
 def equipment_webhook(event: dict, x_webhook_secret: Annotated[str | None, Header()] = None):
     """Лабораторна 7: приймає події симулятора. Повтор тієї самої події не змінює стан вдруге."""
-    import os
     if not security.webhook_secret_ok(x_webhook_secret):
         raise ApiProblem(401, "Невірний підпис webhook", "", "/problems/unauthenticated")
-    if "eventId" not in event:
-        raise ApiProblem(422, "Немає eventId", "", "/problems/validation")
-    fresh = services.handle_equipment_event(event)
-    return {"accepted": True, "duplicate": not fresh}
+    res = integration.ingest(integration.adapt(event), "webhook")
+    return {"accepted": True, **res}
+
+
+@app.post("/integration/poll", tags=["integration"],
+          responses={503: {"description": "Обладнання недоступне"}})
+def poll_equipment(who: Who):
+    """Опитування симулятора (резервний канал і відновлення після збою webhook)."""
+    require(who, "integration:sync")
+    return integration.poll_once()
+
+
+@app.get("/integration/events", tags=["integration"])
+def equipment_events(who: Who, limit: Annotated[int, Query(ge=1, le=500)] = 100):
+    require(who, "integration:sync")
+    return {"items": integration.list_events(limit)}

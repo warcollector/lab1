@@ -1,0 +1,210 @@
+{
+  "scenarios": [
+    {
+      "id": "A",
+      "title": "Webhook: подія job.finished надіслана двічі (дублікат)",
+      "order": "ord_001",
+      "job": "job_a2381c2d",
+      "order_became_ready": true,
+      "history": [
+        "draft",
+        "confirmed",
+        "printing",
+        "ready"
+      ],
+      "ready_entries": 1,
+      "recorded_events": [
+        {
+          "type": "job.started",
+          "source": "webhook",
+          "outcome": "recorded"
+        },
+        {
+          "type": "job.finished",
+          "source": "webhook",
+          "outcome": "applied"
+        }
+      ],
+      "deliveries_sent": 2
+    },
+    {
+      "id": "B",
+      "title": "Опитування: webhook вимкнено, стан забираємо через /events",
+      "order": "ord_002",
+      "status_before_poll": "printing",
+      "status_after_poll": "ready",
+      "poll_1": {
+        "cursorBefore": 0,
+        "fetched": 4,
+        "applied": 1,
+        "duplicates": 2,
+        "ignored": 0,
+        "cursorAfter": 4
+      },
+      "poll_2": {
+        "cursorBefore": 4,
+        "fetched": 0,
+        "applied": 0,
+        "duplicates": 0,
+        "ignored": 0,
+        "cursorAfter": 4
+      },
+      "ready_entries": 1
+    },
+    {
+      "id": "C1",
+      "title": "Збій приймача: сервіс замовлень був недоступний, simulator повторює webhook",
+      "order": "ord_003",
+      "order_became_ready": true,
+      "delivery_attempts": [
+        {
+          "attempt": 1,
+          "result": "ConnectError"
+        },
+        {
+          "attempt": 2,
+          "result": 202
+        }
+      ],
+      "ready_entries": 1
+    },
+    {
+      "id": "C2",
+      "title": "Webhook втрачено остаточно: відновлення опитуванням після перезапуску",
+      "order": "ord_004",
+      "status_after_restart": "printing",
+      "poll": {
+        "cursorBefore": 4,
+        "fetched": 4,
+        "applied": 1,
+        "duplicates": 3,
+        "ignored": 0,
+        "cursorAfter": 8
+      },
+      "status_after_poll": "ready",
+      "ready_entries": 1
+    },
+    {
+      "id": "D",
+      "title": "Опитування під час збою обладнання: помилка 503, нічого не втрачено",
+      "order": "ord_005",
+      "poll_during_outage": {
+        "http": 503,
+        "code": "SIMULATOR_UNAVAILABLE"
+      },
+      "poll_after_recovery": {
+        "http": 200,
+        "cursorBefore": 8,
+        "fetched": 2,
+        "applied": 1,
+        "duplicates": 0,
+        "ignored": 0,
+        "cursorAfter": 10
+      },
+      "status_after": "ready",
+      "ready_entries": 1
+    }
+  ],
+  "summary": {
+    "events_recorded": 10,
+    "duplicate_log_lines": 6,
+    "applied": 5,
+    "by_source": {
+      "webhook": 5,
+      "poll": 5
+    },
+    "secrets_in_logs": []
+  },
+  "events": [
+    {
+      "eventId": "evt_3bf962b78a",
+      "source": "webhook",
+      "type": "job.started",
+      "jobId": "job_a2381c2d",
+      "orderId": "ord_001",
+      "outcome": "recorded",
+      "receivedAt": "2026-12-16T22:33:15.276340+00:00"
+    },
+    {
+      "eventId": "evt_dc1fb538d6",
+      "source": "webhook",
+      "type": "job.finished",
+      "jobId": "job_a2381c2d",
+      "orderId": "ord_001",
+      "outcome": "applied",
+      "receivedAt": "2026-12-16T22:33:16.228557+00:00"
+    },
+    {
+      "eventId": "evt_e33b2e6c67",
+      "source": "poll",
+      "type": "job.started",
+      "jobId": "job_1780577d",
+      "orderId": "ord_002",
+      "outcome": "recorded",
+      "receivedAt": "2026-12-16T22:33:22.418267+00:00"
+    },
+    {
+      "eventId": "evt_740a203b9d",
+      "source": "poll",
+      "type": "job.finished",
+      "jobId": "job_1780577d",
+      "orderId": "ord_002",
+      "outcome": "applied",
+      "receivedAt": "2026-12-16T22:33:22.440255+00:00"
+    },
+    {
+      "eventId": "evt_e797895992",
+      "source": "webhook",
+      "type": "job.started",
+      "jobId": "job_da8b9956",
+      "orderId": "ord_003",
+      "outcome": "recorded",
+      "receivedAt": "2026-12-16T22:33:24.233739+00:00"
+    },
+    {
+      "eventId": "evt_b2e4f133a1",
+      "source": "webhook",
+      "type": "job.finished",
+      "jobId": "job_da8b9956",
+      "orderId": "ord_003",
+      "outcome": "applied",
+      "receivedAt": "2026-12-16T22:33:28.327635+00:00"
+    },
+    {
+      "eventId": "evt_418f2cbb7b",
+      "source": "webhook",
+      "type": "job.started",
+      "jobId": "job_04261aa0",
+      "orderId": "ord_004",
+      "outcome": "recorded",
+      "receivedAt": "2026-12-16T22:33:30.765617+00:00"
+    },
+    {
+      "eventId": "evt_44ced8d415",
+      "source": "poll",
+      "type": "job.finished",
+      "jobId": "job_04261aa0",
+      "orderId": "ord_004",
+      "outcome": "applied",
+      "receivedAt": "2026-12-16T22:33:40.673108+00:00"
+    },
+    {
+      "eventId": "evt_ee560e2645",
+      "source": "poll",
+      "type": "job.started",
+      "jobId": "job_c370ac8b",
+      "orderId": "ord_005",
+      "outcome": "recorded",
+      "receivedAt": "2026-12-16T22:33:45.604960+00:00"
+    },
+    {
+      "eventId": "evt_4775b546d8",
+      "source": "poll",
+      "type": "job.finished",
+      "jobId": "job_c370ac8b",
+      "orderId": "ord_005",
+      "outcome": "applied",
+      "receivedAt": "2026-12-16T22:33:45.631965+00:00"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ ACCESS = {
     "order:update": {"manager", "client"},                  # лише draft (перевіряє сервіс)
     "order:transition": {"manager", "operator", "client"},  # які саме — schemas.TRANSITION_ROLES
     "order:delete": {"manager", "client"},                  # лише draft
+    "integration:sync": {"manager"},                        # ручне опитування обладнання
 }
 
 

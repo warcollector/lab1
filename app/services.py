@@ -172,6 +172,13 @@ def patch_order(order_id: str, patch: OrderPatch, who: Principal, if_match: str 
 
 def add_transition(order_id: str, t: TransitionCreate, who: Principal, if_match: str | None) -> OrderRead:
     with db.transaction() as conn:
+        return apply_transition(conn, order_id, t, who, if_match)
+
+
+def apply_transition(conn, order_id: str, t: TransitionCreate, who: Principal, if_match: str | None) -> OrderRead:
+    """Перехід у ПОТОЧНІЙ транзакції (її відкриває і закриває викликач): так статус, журнал і
+    запис про прийняту подію обладнання можна зберегти разом або не зберегти взагалі."""
+    if True:
         r = _row(conn, order_id)
         check_owner(who, r["owner"], r["id"])
         if who.role != "manager" and who.role not in TRANSITION_ROLES[t.to]:   # роль — до стану: чужим стан не розкриваємо
@@ -216,22 +223,3 @@ def delete_draft(order_id: str, who: Principal) -> None:
                              "/problems/state-conflict", code="STATE_CONFLICT")
         for table, col in (("transitions", "order_id"), ("idempotency_keys", "order_id"), ("orders", "id")):
             conn.execute(f"DELETE FROM {table} WHERE {col} = ?", (order_id,))
-
-
-# ---------- події від обладнання (лабораторна 7) ----------
-
-def handle_equipment_event(event: dict) -> bool:
-    """Webhook від симулятора. False — подію вже оброблено (дедуплікація за eventId)."""
-    with db.transaction() as conn:
-        try:
-            conn.execute("INSERT INTO processed_events VALUES (?, ?)", (event["eventId"], now()))
-        except sqlite3.IntegrityError:
-            return False
-    if event.get("type") == "job.finished" and event.get("orderId"):
-        system = Principal(user="simulator", role="operator")
-        try:
-            add_transition(event["orderId"], TransitionCreate(to=OrderStatus.ready,
-                           printedQuantity=event.get("printedQuantity", 0), reason="job.finished"), system, None)
-        except ApiProblem:
-            pass  # замовлення вже не в printing — подію зафіксовано, стан не чіпаємо
-    return True

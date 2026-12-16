@@ -1,0 +1,108 @@
+{
+  "results": {
+    "GET /health": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 0.8,
+      "p95": 1.0,
+      "p99": 1.1,
+      "max": 1.2,
+      "mean": 0.8
+    },
+    "GET /ready": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 1.7,
+      "p95": 1.9,
+      "p99": 2.1,
+      "max": 2.3,
+      "mean": 1.7
+    },
+    "GET /orders/{id}": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 1.8,
+      "p95": 2.0,
+      "p99": 2.2,
+      "max": 2.3,
+      "mean": 1.8
+    },
+    "GET /orders?limit=20": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 2.0,
+      "p95": 2.2,
+      "p99": 2.4,
+      "max": 2.4,
+      "mean": 2.0
+    },
+    "GET /orders?q=Вимір": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 2.1,
+      "p95": 2.4,
+      "p99": 2.8,
+      "max": 10.6,
+      "mean": 2.2
+    },
+    "POST /orders": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 10.9,
+      "p95": 16.8,
+      "p99": 20.0,
+      "max": 22.1,
+      "mean": 12.0
+    },
+    "PATCH /orders/{id}": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 8.6,
+      "p95": 13.2,
+      "p99": 13.6,
+      "max": 13.8,
+      "mean": 8.9
+    },
+    "POST /webhooks/equipment": {
+      "n": 200,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 8.5,
+      "p95": 13.1,
+      "p99": 14.4,
+      "max": 16.6,
+      "mean": 8.9
+    },
+    "Паралельно: 8 потоків, 80% читання / 20% запису": {
+      "n": 400,
+      "errors": 0,
+      "errorRate": 0.0,
+      "p50": 3.0,
+      "p95": 71.5,
+      "p99": 157.6,
+      "max": 288.1,
+      "mean": 14.5,
+      "rps": 324.3
+    }
+  },
+  "metrics": {
+    "uptimeSeconds": 12,
+    "requests": 2222,
+    "byClass": {
+      "2xx": 2222,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 0
+    },
+    "errorRate5xx": 0.0,
+    "avgMs": 5.94
+  },
+  "samplesPerEndpoint": 200
+}

@@ -1,0 +1,127 @@
+INFO:     Started server process [5696]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+2026-12-17 00:33:13,406 INFO rid=fdfb50741d58 GET /health -> 200 1.6ms
+INFO:     127.0.0.1:53630 - "GET /health HTTP/1.1" 200 OK
+2026-12-17 00:33:14,494 INFO rid=895916821228 POST /orders -> 201 34.7ms
+INFO:     127.0.0.1:53635 - "POST /orders HTTP/1.1" 201 Created
+2026-12-17 00:33:14,683 INFO rid=814b3c3cc210 POST /orders/ord_001/transitions -> 201 17.9ms
+INFO:     127.0.0.1:53636 - "POST /orders/ord_001/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:14,867 INFO rid=00a278975457 POST /orders/ord_001/transitions -> 201 11.5ms
+INFO:     127.0.0.1:53637 - "POST /orders/ord_001/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:15,231 INFO rid=2fd5149cd3a4 GET /orders/ord_001 -> 200 2.3ms
+INFO:     127.0.0.1:53639 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-17 00:33:15,285 INFO event=evt_3bf962b78a source=webhook type=job.started order=ord_001 outcome=recorded
+2026-12-17 00:33:15,305 INFO rid=5b50aa17c990 POST /webhooks/equipment -> 202 30.1ms
+INFO:     127.0.0.1:53640 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+2026-12-17 00:33:15,660 INFO rid=8e6387d27454 GET /orders/ord_001 -> 200 2.2ms
+INFO:     127.0.0.1:53641 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-17 00:33:16,087 INFO rid=abe73bcc95c6 GET /orders/ord_001 -> 200 1.3ms
+INFO:     127.0.0.1:53642 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-17 00:33:16,237 INFO event=evt_dc1fb538d6 source=webhook type=job.finished order=ord_001 outcome=applied
+2026-12-17 00:33:16,261 INFO rid=d39d269eef8d POST /webhooks/equipment -> 202 33.5ms
+INFO:     127.0.0.1:53643 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+2026-12-17 00:33:16,266 INFO duplicate event=evt_dc1fb538d6 source=webhook
+2026-12-17 00:33:16,266 INFO rid=0d37e327834e POST /webhooks/equipment -> 202 1.7ms
+INFO:     127.0.0.1:53643 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+2026-12-17 00:33:16,511 INFO rid=2f7a7f82f65a GET /orders/ord_001 -> 200 1.4ms
+INFO:     127.0.0.1:53644 - "GET /orders/ord_001 HTTP/1.1" 200 OK
+2026-12-17 00:33:17,184 INFO rid=773847032b0e GET /integration/events -> 200 1.7ms
+INFO:     127.0.0.1:53645 - "GET /integration/events HTTP/1.1" 200 OK
+2026-12-17 00:33:17,529 INFO rid=1faaf2f5621c GET /orders/ord_001/transitions -> 200 2.0ms
+INFO:     127.0.0.1:53647 - "GET /orders/ord_001/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:17,700 INFO rid=c4b5d645b638 GET /orders/ord_001/transitions -> 200 1.8ms
+INFO:     127.0.0.1:53648 - "GET /orders/ord_001/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:18,662 INFO rid=0d2c98b0ad0e POST /orders -> 201 33.3ms
+INFO:     127.0.0.1:53653 - "POST /orders HTTP/1.1" 201 Created
+2026-12-17 00:33:18,846 INFO rid=98e0527f17cc POST /orders/ord_002/transitions -> 201 11.7ms
+INFO:     127.0.0.1:53654 - "POST /orders/ord_002/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:19,035 INFO rid=e2c3a6f71159 POST /orders/ord_002/transitions -> 201 18.6ms
+INFO:     127.0.0.1:53655 - "POST /orders/ord_002/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:21,980 INFO rid=a4516bf89551 GET /orders/ord_002 -> 200 2.4ms
+INFO:     127.0.0.1:53659 - "GET /orders/ord_002 HTTP/1.1" 200 OK
+2026-12-17 00:33:22,378 INFO HTTP Request: GET http://127.0.0.1:8021/events?after=0&limit=100 "HTTP/1.1 200 OK"
+2026-12-17 00:33:22,379 INFO duplicate event=evt_3bf962b78a source=poll
+2026-12-17 00:33:22,409 INFO duplicate event=evt_dc1fb538d6 source=poll
+2026-12-17 00:33:22,419 INFO event=evt_e33b2e6c67 source=poll type=job.started order=ord_002 outcome=recorded
+2026-12-17 00:33:22,441 INFO event=evt_740a203b9d source=poll type=job.finished order=ord_002 outcome=applied
+2026-12-17 00:33:22,458 INFO rid=bc6521e91960 POST /integration/poll -> 200 295.4ms
+INFO:     127.0.0.1:53660 - "POST /integration/poll HTTP/1.1" 200 OK
+2026-12-17 00:33:22,802 INFO HTTP Request: GET http://127.0.0.1:8021/events?after=4&limit=100 "HTTP/1.1 200 OK"
+2026-12-17 00:33:22,802 INFO rid=718048e2109c POST /integration/poll -> 200 172.6ms
+INFO:     127.0.0.1:53662 - "POST /integration/poll HTTP/1.1" 200 OK
+2026-12-17 00:33:22,973 INFO rid=a6fc4aec8c55 GET /orders/ord_002 -> 200 1.4ms
+INFO:     127.0.0.1:53664 - "GET /orders/ord_002 HTTP/1.1" 200 OK
+2026-12-17 00:33:23,150 INFO rid=12cc04f346dc GET /orders/ord_002/transitions -> 200 1.9ms
+INFO:     127.0.0.1:53666 - "GET /orders/ord_002/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:23,517 INFO rid=68a61a6dceee POST /orders -> 201 24.0ms
+INFO:     127.0.0.1:53668 - "POST /orders HTTP/1.1" 201 Created
+2026-12-17 00:33:23,701 INFO rid=35fef01f2bac POST /orders/ord_003/transitions -> 201 13.1ms
+INFO:     127.0.0.1:53669 - "POST /orders/ord_003/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:23,882 INFO rid=a403cc898e4a POST /orders/ord_003/transitions -> 201 11.6ms
+INFO:     127.0.0.1:62789 - "POST /orders/ord_003/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:24,242 INFO event=evt_e797895992 source=webhook type=job.started order=ord_003 outcome=recorded
+2026-12-17 00:33:24,263 INFO rid=19ca9ea68524 POST /webhooks/equipment -> 202 30.8ms
+INFO:     127.0.0.1:63655 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+INFO:     Started server process [21484]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+2026-12-17 00:33:28,337 INFO event=evt_b2e4f133a1 source=webhook type=job.finished order=ord_003 outcome=applied
+2026-12-17 00:33:28,359 INFO rid=991438ab9e87 POST /webhooks/equipment -> 202 34.1ms
+INFO:     127.0.0.1:63658 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+2026-12-17 00:33:28,961 INFO rid=267a1328057b GET /health -> 200 0.6ms
+INFO:     127.0.0.1:63661 - "GET /health HTTP/1.1" 200 OK
+2026-12-17 00:33:29,137 INFO rid=1212e47a629b GET /orders/ord_003 -> 200 2.7ms
+INFO:     127.0.0.1:63662 - "GET /orders/ord_003 HTTP/1.1" 200 OK
+2026-12-17 00:33:29,653 INFO rid=ab57f08338d7 GET /orders/ord_003/transitions -> 200 2.3ms
+INFO:     127.0.0.1:63665 - "GET /orders/ord_003/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:30,029 INFO rid=2417d4c265b6 POST /orders -> 201 32.9ms
+INFO:     127.0.0.1:63667 - "POST /orders HTTP/1.1" 201 Created
+2026-12-17 00:33:30,227 INFO rid=43fdbc5a1027 POST /orders/ord_004/transitions -> 201 20.7ms
+INFO:     127.0.0.1:63668 - "POST /orders/ord_004/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:30,417 INFO rid=9fb5424f3cc1 POST /orders/ord_004/transitions -> 201 18.3ms
+INFO:     127.0.0.1:63669 - "POST /orders/ord_004/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:30,766 INFO event=evt_418f2cbb7b source=webhook type=job.started order=ord_004 outcome=recorded
+2026-12-17 00:33:30,771 INFO rid=f58bb0891fc4 POST /webhooks/equipment -> 202 7.1ms
+INFO:     127.0.0.1:63671 - "POST /webhooks/equipment HTTP/1.1" 202 Accepted
+INFO:     Started server process [18300]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8020 (Press CTRL+C to quit)
+2026-12-17 00:33:39,592 INFO rid=d1367a055293 GET /health -> 200 1.3ms
+INFO:     127.0.0.1:63676 - "GET /health HTTP/1.1" 200 OK
+2026-12-17 00:33:40,266 INFO rid=45c6312a0315 GET /orders/ord_004 -> 200 2.0ms
+INFO:     127.0.0.1:63679 - "GET /orders/ord_004 HTTP/1.1" 200 OK
+2026-12-17 00:33:40,653 INFO HTTP Request: GET http://127.0.0.1:8021/events?after=4&limit=100 "HTTP/1.1 200 OK"
+2026-12-17 00:33:40,654 INFO duplicate event=evt_e797895992 source=poll
+2026-12-17 00:33:40,660 INFO duplicate event=evt_b2e4f133a1 source=poll
+2026-12-17 00:33:40,667 INFO duplicate event=evt_418f2cbb7b source=poll
+2026-12-17 00:33:40,673 INFO event=evt_44ced8d415 source=poll type=job.finished order=ord_004 outcome=applied
+2026-12-17 00:33:40,685 INFO rid=1a35349df23e POST /integration/poll -> 200 249.2ms
+INFO:     127.0.0.1:63680 - "POST /integration/poll HTTP/1.1" 200 OK
+2026-12-17 00:33:40,857 INFO rid=d7a673ede8fb GET /orders/ord_004 -> 200 2.3ms
+INFO:     127.0.0.1:63682 - "GET /orders/ord_004 HTTP/1.1" 200 OK
+2026-12-17 00:33:41,029 INFO rid=66c0514cfa65 GET /orders/ord_004/transitions -> 200 1.9ms
+INFO:     127.0.0.1:63683 - "GET /orders/ord_004/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:41,415 INFO rid=627836bf7261 POST /orders -> 201 20.2ms
+INFO:     127.0.0.1:63686 - "POST /orders HTTP/1.1" 201 Created
+2026-12-17 00:33:41,599 INFO rid=323045f5a23b POST /orders/ord_005/transitions -> 201 13.5ms
+INFO:     127.0.0.1:63687 - "POST /orders/ord_005/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:41,785 INFO rid=2da205a687ba POST /orders/ord_005/transitions -> 201 11.6ms
+INFO:     127.0.0.1:63688 - "POST /orders/ord_005/transitions HTTP/1.1" 201 Created
+2026-12-17 00:33:45,072 INFO HTTP Request: GET http://127.0.0.1:8021/events?after=8&limit=100 "HTTP/1.1 503 Service Unavailable"
+2026-12-17 00:33:45,073 INFO rid=f7affaf7a138 POST /integration/poll -> 503 175.4ms
+INFO:     127.0.0.1:63692 - "POST /integration/poll HTTP/1.1" 503 Service Unavailable
+2026-12-17 00:33:45,604 INFO HTTP Request: GET http://127.0.0.1:8021/events?after=8&limit=100 "HTTP/1.1 200 OK"
+2026-12-17 00:33:45,605 INFO event=evt_ee560e2645 source=poll type=job.started order=ord_005 outcome=recorded
+2026-12-17 00:33:45,633 INFO event=evt_4775b546d8 source=poll type=job.finished order=ord_005 outcome=applied
+2026-12-17 00:33:45,653 INFO rid=9ff3f6168770 POST /integration/poll -> 200 220.6ms
+INFO:     127.0.0.1:63695 - "POST /integration/poll HTTP/1.1" 200 OK
+2026-12-17 00:33:45,834 INFO rid=b5c316beb642 GET /orders/ord_005 -> 200 2.5ms
+INFO:     127.0.0.1:63697 - "GET /orders/ord_005 HTTP/1.1" 200 OK
+2026-12-17 00:33:46,007 INFO rid=7460b03093e4 GET /orders/ord_005/transitions -> 200 2.0ms
+INFO:     127.0.0.1:63698 - "GET /orders/ord_005/transitions HTTP/1.1" 200 OK
+2026-12-17 00:33:46,181 INFO rid=3635c9ffa935 GET /integration/events -> 200 1.7ms
+INFO:     127.0.0.1:63699 - "GET /integration/events HTTP/1.1" 200 OK

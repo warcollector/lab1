@@ -14,14 +14,15 @@ SHOW = ["content-type", "location", "etag", "allow", "x-request-id", "www-authen
 
 
 class Server:
-    def __init__(self, db_path, port=8010, logfile=None, extra_env=None):
+    def __init__(self, db_path, port=8010, logfile=None, extra_env=None, module="app.main:app"):
+        self.module = module
         self.db, self.port, self.proc, self.logfile, self.extra_env = str(db_path), port, None, logfile, extra_env or {}
         self.base = f"http://127.0.0.1:{port}"
 
     def start(self):
         env = {**os.environ, "DB_PATH": self.db, "PYTHONIOENCODING": "utf-8", **self.extra_env}
-        out = open(self.logfile, "wb") if self.logfile else subprocess.DEVNULL
-        self.proc = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(self.port),
+        out = open(self.logfile, "ab") if self.logfile else subprocess.DEVNULL
+        self.proc = subprocess.Popen([sys.executable, "-m", "uvicorn", self.module, "--port", str(self.port),
                                       "--log-level", "info"], cwd=ROOT, env=env,
                                      stdout=out, stderr=subprocess.STDOUT)
         for _ in range(60):

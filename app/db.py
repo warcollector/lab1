@@ -76,6 +76,14 @@ MIGRATIONS = {
         CREATE INDEX IF NOT EXISTS idx_orders_owner_created  ON orders(owner, created_at, seq);
         CREATE INDEX IF NOT EXISTS idx_transitions_order     ON transitions(order_id, id);
     """,
+    3: """                                               -- v3: журнал подій обладнання та курсор опитування
+        ALTER TABLE processed_events ADD COLUMN source   TEXT;   -- webhook | poll
+        ALTER TABLE processed_events ADD COLUMN type     TEXT;
+        ALTER TABLE processed_events ADD COLUMN job_id   TEXT;
+        ALTER TABLE processed_events ADD COLUMN order_id TEXT;
+        ALTER TABLE processed_events ADD COLUMN outcome  TEXT;   -- applied | ignored:<код> | recorded
+        CREATE TABLE IF NOT EXISTS sync_state (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    """,
 }
 
 
