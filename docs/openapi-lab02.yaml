@@ -1,0 +1,314 @@
+openapi: 3.1.0
+info:
+  title: Print Orders API
+  version: 0.1.0
+  description: |
+    Лабораторна 2. Контракт сервісу поліграфічних замовлень (навчальна друкарня, дані вигадані).
+    Помилки — application/problem+json (RFC 9457). Стани замовлення змінюються лише через
+    POST /orders/{orderId}/transitions; PATCH редагує тільки чернетку.
+servers:
+  - url: http://127.0.0.1:8000
+security:
+  - apiKey: []
+
+tags:
+  - name: orders
+    description: Замовлення та їхній життєвий цикл
+
+paths:
+  /orders:
+    post:
+      tags: [orders]
+      operationId: createOrder
+      summary: Зареєструвати замовлення (стан draft)
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderCreate' }
+            examples:
+              booklet: { $ref: '#/components/examples/OrderCreateBooklet' }
+      responses:
+        '201':
+          description: Створено
+          headers:
+            Location: { schema: { type: string }, example: /orders/ord_041 }
+            ETag: { schema: { type: string }, example: '"ord_041-v1"' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderRead' }
+              examples:
+                created: { $ref: '#/components/examples/OrderDraft' }
+        '200':
+          description: Повтор з тим самим Idempotency-Key — повертається вже створене замовлення
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderRead' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422':
+          description: Невалідні дані (тип, межі, невідоме поле, недоступний матеріал)
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              examples:
+                quantityZero:
+                  value:
+                    type: /problems/validation
+                    title: Невалідні дані запиту
+                    status: 422
+                    instance: /orders
+                    errors: [{ loc: [body, quantity], msg: Input should be greater than 0 }]
+                paperUnavailable:
+                  value:
+                    type: /problems/validation
+                    title: Матеріал недоступний
+                    status: 422
+                    code: PAPER_UNAVAILABLE
+                    detail: coated-300 зараз недоступний
+    get:
+      tags: [orders]
+      operationId: listOrders
+      summary: Список замовлень (фільтр, стабільний порядок createdAt+id, курсор)
+      parameters:
+        - name: status
+          in: query
+          description: Можна повторювати; кілька значень поєднуються через АБО
+          schema: { type: array, items: { $ref: '#/components/schemas/OrderStatus' } }
+          style: form
+          explode: true
+          example: [confirmed, printing]
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: cursor
+          in: query
+          description: Непрозорий nextCursor з попередньої сторінки
+          schema: { type: string }
+      responses:
+        '200':
+          description: Сторінка результатів (порожній список — теж 200)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderPage' }
+              example:
+                items:
+                  - { id: ord_041, jobName: Буклет, status: confirmed, quantity: 500, createdAt: '2026-12-16T10:00:00Z' }
+                nextCursor: null
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+
+  /orders/{orderId}:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    get:
+      tags: [orders]
+      operationId: getOrder
+      summary: Переглянути замовлення
+      parameters:
+        - name: If-None-Match
+          in: header
+          schema: { type: string }
+      responses:
+        '200':
+          description: Поточне представлення
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderRead' }
+              examples:
+                draft: { $ref: '#/components/examples/OrderDraft' }
+        '304': { description: Не змінилося — використайте збережену копію }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /orders/{orderId}/transitions:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    post:
+      tags: [orders]
+      operationId: changeOrderStatus
+      summary: Змінити стан замовлення (створити запис переходу)
+      description: |
+        | з → в | хто | умова |
+        |---|---|---|
+        | draft → confirmed | manager | матеріал доступний |
+        | draft/confirmed → cancelled | manager, client (власник) | друк не почався |
+        | confirmed → printing | operator | — |
+        | printing → ready | operator | printedQuantity обов'язкове |
+      parameters:
+        - name: If-Match
+          in: header
+          description: ETag з останнього читання; захист від втрати паралельних змін
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TransitionCreate' }
+            examples:
+              confirm: { value: { to: confirmed } }
+              ready: { value: { to: ready, printedQuantity: 503 } }
+      responses:
+        '201':
+          description: Перехід виконано; повертається оновлене замовлення
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderRead' }
+        '403':
+          description: Роль не може виконати цей перехід
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409':
+          description: Недопустимий перехід із поточного стану
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+              example:
+                type: /problems/state-conflict
+                title: Недопустимий перехід
+                status: 409
+                detail: draft → ready
+                code: STATE_CONFLICT
+                currentStatus: draft
+                allowed: [cancelled, confirmed]
+        '412':
+          description: If-Match не збігся — перечитайте замовлення
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+
+components:
+  securitySchemes:
+    apiKey: { type: apiKey, in: header, name: X-API-Key }
+
+  parameters:
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: string, pattern: '^ord_[0-9]+$' }
+      example: ord_041
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      description: Стабільний ключ однієї логічної операції; повтор не створює дубліката
+      schema: { type: string, maxLength: 100 }
+
+  responses:
+    Unauthorized:
+      description: Немає або невірний X-API-Key
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { type: /problems/unauthenticated, title: Потрібна автентифікація, status: 401 }
+    NotFound:
+      description: Замовлення не існує або недоступне цьому користувачу
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { type: /problems/not-found, title: Не знайдено, status: 404 }
+    ValidationError:
+      description: Невалідні параметри
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+    OrderStatus:
+      type: string
+      enum: [draft, confirmed, printing, ready, cancelled]
+    Format:
+      type: string
+      enum: [A3, A4, A5]
+    OrderCreate:
+      type: object
+      additionalProperties: false
+      required: [jobName, customer, format, paperGradeId, quantity]
+      properties:
+        jobName: { type: string, minLength: 1, maxLength: 200 }
+        customer: { type: string, minLength: 2, maxLength: 100 }
+        format: { $ref: '#/components/schemas/Format' }
+        paperGradeId: { type: string, description: Ідентифікатор із довідника матеріалів }
+        quantity: { type: integer, minimum: 1, maximum: 100000, description: Запланований наклад, примірників }
+        note: { type: [string, 'null'], maxLength: 500 }
+    OrderRead:
+      type: object
+      required: [id, jobName, customer, format, widthMm, heightMm, paperGradeId, quantity, status, createdAt, version]
+      properties:
+        id: { type: string, readOnly: true }
+        jobName: { type: string }
+        customer: { type: string }
+        format: { $ref: '#/components/schemas/Format' }
+        widthMm: { type: integer, readOnly: true }
+        heightMm: { type: integer, readOnly: true }
+        paperGradeId: { type: string }
+        quantity: { type: integer, description: Запланований наклад }
+        printedQuantity: { type: [integer, 'null'], readOnly: true, description: Фактичний наклад після ready }
+        note: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        owner: { type: string, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        updatedAt: { type: string, format: date-time, readOnly: true }
+        version: { type: integer, readOnly: true }
+        allowedTransitions:
+          type: array
+          items: { $ref: '#/components/schemas/OrderStatus' }
+    OrderSummary:
+      type: object
+      properties:
+        id: { type: string }
+        jobName: { type: string }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        quantity: { type: integer }
+        createdAt: { type: string, format: date-time }
+    OrderPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/OrderSummary' } }
+        nextCursor: { type: [string, 'null'] }
+    TransitionCreate:
+      type: object
+      additionalProperties: false
+      required: [to]
+      properties:
+        to: { $ref: '#/components/schemas/OrderStatus' }
+        reason: { type: [string, 'null'], maxLength: 300 }
+        printedQuantity: { type: [integer, 'null'], minimum: 0 }
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        code: { type: string, description: 'Стабільна причина: STATE_CONFLICT, PAPER_UNAVAILABLE, ...' }
+
+  examples:
+    OrderCreateBooklet:
+      value: { jobName: Буклет до конференції, customer: ТОВ Вигадана Друкарня, format: A5, paperGradeId: coated-130, quantity: 500 }
+    OrderDraft:
+      value:
+        id: ord_041
+        jobName: Буклет до конференції
+        customer: ТОВ Вигадана Друкарня
+        format: A5
+        widthMm: 148
+        heightMm: 210
+        paperGradeId: coated-130
+        quantity: 500
+        printedQuantity: null
+        note: null
+        status: draft
+        owner: client
+        createdAt: '2026-12-16T10:00:00Z'
+        updatedAt: '2026-12-16T10:00:00Z'
+        version: 1
+        allowedTransitions: [cancelled, confirmed]

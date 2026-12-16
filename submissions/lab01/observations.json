@@ -1,0 +1,477 @@
+[
+  {
+    "n": 1,
+    "title": "Читання довідника матеріалів",
+    "method": "GET",
+    "uri": "/paper-grades",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "status": 200,
+    "reason": "OK",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "x-request-id": "4249b82827af"
+    },
+    "responseBody": [
+      {
+        "id": "coated-130",
+        "name": "Крейдований 130",
+        "gsm": 130,
+        "available": true
+      },
+      {
+        "id": "coated-300",
+        "name": "Крейдований 300",
+        "gsm": 300,
+        "available": false
+      },
+      {
+        "id": "offset-80",
+        "name": "Офсетний 80",
+        "gsm": 80,
+        "available": true
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "title": "Створення замовлення",
+    "method": "POST",
+    "uri": "/orders",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key",
+      "Idempotency-Key": "lab1-try-1"
+    },
+    "requestBody": {
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "paperGradeId": "coated-130",
+      "quantity": 500
+    },
+    "status": 201,
+    "reason": "Created",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "location": "/orders/ord_001",
+      "etag": "\"ord_001-v1\"",
+      "x-request-id": "8c7b24c92a2a"
+    },
+    "responseBody": {
+      "id": "ord_001",
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "widthMm": 148,
+      "heightMm": 210,
+      "paperGradeId": "coated-130",
+      "quantity": 500,
+      "printedQuantity": null,
+      "note": null,
+      "status": "draft",
+      "owner": "client",
+      "createdAt": "2026-12-16T09:33:34.006029Z",
+      "updatedAt": "2026-12-16T09:33:34.006029Z",
+      "version": 1,
+      "allowedTransitions": [
+        "cancelled",
+        "confirmed"
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "title": "Повтор створення з тим самим ключем",
+    "method": "POST",
+    "uri": "/orders",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key",
+      "Idempotency-Key": "lab1-try-1"
+    },
+    "requestBody": {
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "paperGradeId": "coated-130",
+      "quantity": 500
+    },
+    "status": 200,
+    "reason": "OK",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "location": "/orders/ord_001",
+      "etag": "\"ord_001-v1\"",
+      "x-request-id": "1f41c210d774"
+    },
+    "responseBody": {
+      "id": "ord_001",
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "widthMm": 148,
+      "heightMm": 210,
+      "paperGradeId": "coated-130",
+      "quantity": 500,
+      "printedQuantity": null,
+      "note": null,
+      "status": "draft",
+      "owner": "client",
+      "createdAt": "2026-12-16T09:33:34.006029Z",
+      "updatedAt": "2026-12-16T09:33:34.006029Z",
+      "version": 1,
+      "allowedTransitions": [
+        "cancelled",
+        "confirmed"
+      ]
+    }
+  },
+  {
+    "n": 4,
+    "title": "Читання картки",
+    "method": "GET",
+    "uri": "/orders/ord_001",
+    "requestHeaders": {
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": null,
+    "status": 200,
+    "reason": "OK",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "etag": "\"ord_001-v1\"",
+      "x-request-id": "2f0fbd6202f3",
+      "cache-control": "private, no-cache"
+    },
+    "responseBody": {
+      "id": "ord_001",
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "widthMm": 148,
+      "heightMm": 210,
+      "paperGradeId": "coated-130",
+      "quantity": 500,
+      "printedQuantity": null,
+      "note": null,
+      "status": "draft",
+      "owner": "client",
+      "createdAt": "2026-12-16T09:33:34.006029Z",
+      "updatedAt": "2026-12-16T09:33:34.006029Z",
+      "version": 1,
+      "allowedTransitions": [
+        "cancelled",
+        "confirmed"
+      ]
+    }
+  },
+  {
+    "n": 5,
+    "title": "Умовне читання (If-None-Match)",
+    "method": "GET",
+    "uri": "/orders/ord_001",
+    "requestHeaders": {
+      "X-API-Key": "test-***-key",
+      "If-None-Match": "\"ord_001-v1\""
+    },
+    "requestBody": null,
+    "status": 304,
+    "reason": "Not Modified",
+    "responseHeaders": {
+      "etag": "\"ord_001-v1\"",
+      "x-request-id": "c99ffa051f6a"
+    },
+    "responseBody": ""
+  },
+  {
+    "n": 6,
+    "title": "Часткова зміна з If-Match",
+    "method": "PATCH",
+    "uri": "/orders/ord_001",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key",
+      "If-Match": "\"ord_001-v1\""
+    },
+    "requestBody": {
+      "quantity": 700
+    },
+    "status": 200,
+    "reason": "OK",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "etag": "\"ord_001-v2\"",
+      "x-request-id": "61554022f253"
+    },
+    "responseBody": {
+      "id": "ord_001",
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "widthMm": 148,
+      "heightMm": 210,
+      "paperGradeId": "coated-130",
+      "quantity": 700,
+      "printedQuantity": null,
+      "note": null,
+      "status": "draft",
+      "owner": "client",
+      "createdAt": "2026-12-16T09:33:34.006029Z",
+      "updatedAt": "2026-12-16T09:33:34.034326Z",
+      "version": 2,
+      "allowedTransitions": [
+        "cancelled",
+        "confirmed"
+      ]
+    }
+  },
+  {
+    "n": 7,
+    "title": "Зміна зі застарілим ETag",
+    "method": "PATCH",
+    "uri": "/orders/ord_001",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key",
+      "If-Match": "\"ord_001-v1\""
+    },
+    "requestBody": {
+      "quantity": 900
+    },
+    "status": 412,
+    "reason": "Precondition Failed",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "x-request-id": "1822d3b73443"
+    },
+    "responseBody": {
+      "type": "/problems/precondition-failed",
+      "title": "Версія застаріла",
+      "status": 412,
+      "instance": "/orders/ord_001",
+      "detail": "Замовлення змінили після вашого читання; перечитайте його",
+      "code": "VERSION_MISMATCH"
+    }
+  },
+  {
+    "n": 8,
+    "title": "Підтвердження менеджером",
+    "method": "POST",
+    "uri": "/orders/ord_001/transitions",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": {
+      "to": "confirmed"
+    },
+    "status": 201,
+    "reason": "Created",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "etag": "\"ord_001-v3\"",
+      "x-request-id": "e1c7898da6f7"
+    },
+    "responseBody": {
+      "id": "ord_001",
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "widthMm": 148,
+      "heightMm": 210,
+      "paperGradeId": "coated-130",
+      "quantity": 700,
+      "printedQuantity": null,
+      "note": null,
+      "status": "confirmed",
+      "owner": "client",
+      "createdAt": "2026-12-16T09:33:34.006029Z",
+      "updatedAt": "2026-12-16T09:33:34.046696Z",
+      "version": 3,
+      "allowedTransitions": [
+        "cancelled",
+        "printing"
+      ]
+    }
+  },
+  {
+    "n": 9,
+    "title": "Недопустимий перехід confirmed → ready",
+    "method": "POST",
+    "uri": "/orders/ord_001/transitions",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": {
+      "to": "ready",
+      "printedQuantity": 1
+    },
+    "status": 409,
+    "reason": "Conflict",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "x-request-id": "95f372abebae"
+    },
+    "responseBody": {
+      "type": "/problems/state-conflict",
+      "title": "Недопустимий перехід",
+      "status": 409,
+      "instance": "/orders/ord_001/transitions",
+      "detail": "confirmed → ready",
+      "code": "STATE_CONFLICT",
+      "currentStatus": "confirmed",
+      "allowed": [
+        "cancelled",
+        "printing"
+      ]
+    }
+  },
+  {
+    "n": 10,
+    "title": "Невалідний наклад (0)",
+    "method": "POST",
+    "uri": "/orders",
+    "requestHeaders": {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": {
+      "jobName": "Буклет до конференції",
+      "customer": "ТОВ Вигадана Друкарня",
+      "format": "A5",
+      "paperGradeId": "coated-130",
+      "quantity": 0
+    },
+    "status": 422,
+    "reason": "Unprocessable Content",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "x-request-id": "e3c4e0098c88"
+    },
+    "responseBody": {
+      "type": "/problems/validation",
+      "title": "Невалідні дані запиту",
+      "status": 422,
+      "instance": "/orders",
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "quantity"
+          ],
+          "msg": "Input should be greater than 0"
+        }
+      ]
+    }
+  },
+  {
+    "n": 11,
+    "title": "Запит без ключа",
+    "method": "GET",
+    "uri": "/orders",
+    "requestHeaders": {
+      "Accept": "application/json"
+    },
+    "requestBody": null,
+    "status": 401,
+    "reason": "Unauthorized",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "x-request-id": "ff9f3adc2564"
+    },
+    "responseBody": {
+      "type": "/problems/unauthenticated",
+      "title": "Потрібна автентифікація",
+      "status": 401,
+      "instance": "/orders",
+      "detail": "Додайте заголовок X-API-Key"
+    }
+  },
+  {
+    "n": 12,
+    "title": "Неіснуюче замовлення",
+    "method": "GET",
+    "uri": "/orders/ord_999",
+    "requestHeaders": {
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": null,
+    "status": 404,
+    "reason": "Not Found",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "x-request-id": "b031fb593e13"
+    },
+    "responseBody": {
+      "type": "/problems/not-found",
+      "title": "Не знайдено",
+      "status": 404,
+      "instance": "/orders/ord_999",
+      "detail": "Замовлення ord_999 не існує"
+    }
+  },
+  {
+    "n": 13,
+    "title": "Недозволений метод",
+    "method": "PUT",
+    "uri": "/orders",
+    "requestHeaders": {
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": null,
+    "status": 405,
+    "reason": "Method Not Allowed",
+    "responseHeaders": {
+      "content-type": "application/problem+json",
+      "allow": "GET, POST",
+      "x-request-id": "d237ecdf7c1d"
+    },
+    "responseBody": {
+      "type": "about:blank",
+      "title": "Method Not Allowed",
+      "status": 405,
+      "instance": "/orders",
+      "detail": "Method Not Allowed"
+    }
+  },
+  {
+    "n": 14,
+    "title": "Список із фільтром",
+    "method": "GET",
+    "uri": "/orders?status=draft&status=confirmed&limit=2",
+    "requestHeaders": {
+      "X-API-Key": "test-***-key"
+    },
+    "requestBody": null,
+    "status": 200,
+    "reason": "OK",
+    "responseHeaders": {
+      "content-type": "application/json",
+      "x-request-id": "a4e077448bf0"
+    },
+    "responseBody": {
+      "items": [
+        {
+          "id": "ord_001",
+          "jobName": "Буклет до конференції",
+          "status": "confirmed",
+          "quantity": 700,
+          "createdAt": "2026-12-16T09:33:34.006029Z"
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+]

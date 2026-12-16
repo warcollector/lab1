@@ -1,0 +1,81 @@
+### Лабораторна 1 — колекція запитів (PyCharm HTTP Client / VS Code REST Client)
+### Спершу: uvicorn app.main:app --reload
+@base = http://127.0.0.1:8000
+@client = test-client-key
+@manager = test-manager-key
+@operator = test-operator-key
+
+### 1. GET довідника — безпечний метод, 200
+GET {{base}}/paper-grades
+Accept: application/json
+
+### 2. POST створення — 201 + Location + ETag
+POST {{base}}/orders
+Content-Type: application/json
+Accept: application/json
+X-API-Key: {{client}}
+Idempotency-Key: lab1-try-1
+
+{"jobName": "Буклет", "customer": "ТОВ Вигадана", "format": "A5", "paperGradeId": "coated-130", "quantity": 500}
+
+### 3. Повтор того самого POST з тим самим ключем — 200, той самий id (дубля немає)
+POST {{base}}/orders
+Content-Type: application/json
+X-API-Key: {{client}}
+Idempotency-Key: lab1-try-1
+
+{"jobName": "Буклет", "customer": "ТОВ Вигадана", "format": "A5", "paperGradeId": "coated-130", "quantity": 500}
+
+### 4. GET картки — 200 + ETag
+GET {{base}}/orders/ord_001
+Accept: application/json
+X-API-Key: {{client}}
+
+### 5. Умовний GET — 304 без тіла (підставте ETag з п. 4)
+GET {{base}}/orders/ord_001
+X-API-Key: {{client}}
+If-None-Match: "ord_001-v1"
+
+### 6. PATCH з If-Match — 200; повторіть зі старим ETag — 412
+PATCH {{base}}/orders/ord_001
+Content-Type: application/json
+X-API-Key: {{client}}
+If-Match: "ord_001-v1"
+
+{"quantity": 700}
+
+### 7. Перехід стану менеджером — 201
+POST {{base}}/orders/ord_001/transitions
+Content-Type: application/json
+X-API-Key: {{manager}}
+
+{"to": "confirmed"}
+
+### 8. ПОМИЛКА: недопустимий перехід confirmed -> ready — 409 problem+json
+POST {{base}}/orders/ord_001/transitions
+Content-Type: application/json
+X-API-Key: {{manager}}
+
+{"to": "ready", "printedQuantity": 1}
+
+### 9. ПОМИЛКА: валідація — 422 (quantity = 0)
+POST {{base}}/orders
+Content-Type: application/json
+X-API-Key: {{client}}
+
+{"jobName": "X", "customer": "ТОВ", "format": "A5", "paperGradeId": "coated-130", "quantity": 0}
+
+### 10. ПОМИЛКА: без ключа — 401
+GET {{base}}/orders
+
+### 11. ПОМИЛКА: немає ресурсу — 404
+GET {{base}}/orders/ord_999
+X-API-Key: {{manager}}
+
+### 12. ПОМИЛКА: метод не дозволено — 405 + Allow
+PUT {{base}}/orders
+X-API-Key: {{manager}}
+
+### 13. Список: фільтр + курсор
+GET {{base}}/orders?status=draft&status=confirmed&limit=2
+X-API-Key: {{manager}}
