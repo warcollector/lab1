@@ -15,8 +15,8 @@ FONT = "Times New Roman"
 BLANK = "____________________"
 
 
-def commit():
-    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+def commit(ref="HEAD"):
+    return subprocess.run(["git", "rev-parse", "--short", f"{ref}^{{commit}}"], cwd=ROOT, capture_output=True,
                           text=True).stdout.strip()
 
 
